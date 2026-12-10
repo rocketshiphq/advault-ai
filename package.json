@@ -1,0 +1,10 @@
+{
+  "name": "advault",
+  "private": true,
+  "description": "AdVault: save ads from ad libraries into a team library",
+  "scripts": {
+    "test": "node --test extension/test/*.test.js web/test/*.test.mjs && cd backend && .venv/bin/python -m pytest -q tests ../scripts/tests",
+    "test:ext": "node --test extension/test/*.test.js",
+    "fixtures": "node tools/gen-canonical-fixtures.js"
+  }
+}

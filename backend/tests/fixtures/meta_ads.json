@@ -1,0 +1,902 @@
+{
+  "VIDEO": {
+    "ad_archive_id": "1430460357322830",
+    "collation_count": 8,
+    "collation_id": "1928596405259784",
+    "is_active": true,
+    "page_id": "788807709706754",
+    "page_is_deleted": false,
+    "snapshot": {
+      "branded_content": null,
+      "page_id": "788807709706754",
+      "page_is_deleted": false,
+      "page_profile_uri": "https://www.facebook.com/h5ot0kklfbvc/",
+      "root_reshared_post": null,
+      "byline": "",
+      "disclaimer_label": null,
+      "page_name": "Example Brand 38",
+      "page_profile_picture_url": "https://scontent.fbcn7-2.fna.fbcdn.net/v/t39.35426-6/noeat8pf5_d6emxvtr6at0gxm6_9xrxbnoeat8pf55d6em_v.jpg?stp=cj2-ca9_dr5vtc_8ig&_nc_cat=102&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=7rns8m844qxiqb3rikpb4kh&_nc_oc=5hdrbfjy_3fpsuhlh2hzl1wbe7k8rs8t5hdrbfjyd--psuhlh2hzl1wbe7k8rs8t5hd&_nc_zt=14&_nc_ht=18pqi0yo.ryyiv-c.87c&_nc_gid=r9q69n6oqd12pku_baanqw&_nc_ss=i0y5p&oh=ic_w8seflooop44lsxcswcfsiz706dmcic9w8seflooop44ls&oe=ma4ff505",
+      "event": null,
+      "caption": "www.example.com",
+      "cta_text": "See details",
+      "cards": [],
+      "body": {
+        "text": "Synthetic text 76"
+      },
+      "cta_type": "SEE_DETAILS",
+      "display_format": "VIDEO",
+      "link_description": "Synthetic text 77",
+      "link_url": "https://www.example.com/0ucj-b2q-39ixa",
+      "images": [],
+      "page_categories": [
+        "Community"
+      ],
+      "page_like_count": 199966,
+      "title": "Synthetic text 78",
+      "videos": [
+        {
+          "video_hd_url": "https://video.fbcn7-2.fna.fbcdn.net/fk/v/qi/8n/9q0r/zop4ue8d9yl6w_mjxioo9cnu6i3pfw_qzop4ue8d9yl6wwmjxioo9cnu6i3pfwhqzop4ue8d9yl6wwmjxioo9cnu6i3pfwhqzop4ue8d9yl6ww.mp4?_nc_cat=110&_nc_oc=ozdhqefcffj-3z4x0qa2o26no1ydjwa7ozdhqefcffj33z4x0qa2o26no1ydjwa7ozd&_nc_sid=11xgwe&_nc_ht=jeamj.qsv4s-8.c42.mfpuj.o46&_nc_ohc=uxw1si6seig3jn13mqamr9n&efg=2qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siabalz5noah94gtn2l72qifdt66r9d0siab&ccb=k1-u&vs=3uuge6ys2fok6qys&_nc_vs=0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzwoq65a0ugzsipgmtebc04062qvouietzw&_nc_gid=r9q69n6oqd12pku_baanqw&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=4z_6addi_6yb9l7vu5lw42und7zyfz2t4zw_addie6yb9l7vu&oe=u0vcy44r",
+          "video_preview_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/r34n5mtd3_dbyu0l9jk5y6edh3_016qfr34n5mtd3zdbyu_l.jpg?_nc_cat=108&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=lcmsks-peydjobmdos_d_rm&_nc_oc=3m22z2wz1phrphr2nacmmfyr34lhpc4h3m22z2wz1phrphr2nacmmfyr34lhpc4h3m2&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=r9q69n6oqd12pku_baanqw&_nc_ss=i0y5p&oh=1s_e3zfae4yh0ohzvfa6wr7zkukfbv571she3zfae4yh0ohzv&oe=hfvfupsw",
+          "video_sd_url": "https://video.fbcn7-2.fna.fbcdn.net/fk/v/qi/8n/pcz3/fk2gcxgue9bf3dg0arikvpnznlpyxkfmfk2gcxgue9bf3dg0arikvpnznlpyxkfmfk2gcxgue9bf3dg0arikvp_znlpyxkfmfk2-_xgue9.mp4?_nc_cat=101&_nc_oc=csbe489rukqj5xgn7sjyel5ocbrb4v_zcsbe489rukqj5xgn--jyel5ocbrb4vq-csb&_nc_sid=mle9yl&_nc_ht=jeamj.qsv4s-8.c42.mfpuj.o46&_nc_ohc=82jat8mrs2q45vo2rb9h145&efg=uqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5dk4gcc6w6cuqz1poex2phihutka7jae5d%4g&ccb=k1-u&_nc_gid=r9q69n6oqd12pku_baanqw&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=mj_csmg3vy_miz9nzh9v_qb8yyphu7limjvcsmg3vyr-iz9nz&oe=k9dcobs9",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null
+        }
+      ],
+      "is_reshared": false,
+      "extra_links": [],
+      "extra_texts": [],
+      "extra_images": [],
+      "extra_videos": [],
+      "country_iso_code": null,
+      "brazil_tax_id": null,
+      "additional_info": null,
+      "ec_certificates": []
+    },
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 38",
+    "impressions_with_index": {
+      "impressions_text": null,
+      "impressions_index": -1
+    },
+    "gated_type": "ELIGIBLE",
+    "categories": [
+      "UNKNOWN"
+    ],
+    "is_aaa_eligible": true,
+    "contains_digital_created_media": false,
+    "reach_estimate": null,
+    "currency": "",
+    "spend": null,
+    "end_date": 1792566000,
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "THREADS"
+    ],
+    "start_date": 1787986800,
+    "contains_sensitive_content": false,
+    "total_active_time": null,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "fev_info": null,
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  },
+  "IMAGE": {
+    "ad_archive_id": "135812758954806",
+    "collation_count": null,
+    "collation_id": null,
+    "is_active": false,
+    "page_id": "969719025451570",
+    "page_is_deleted": false,
+    "snapshot": {
+      "branded_content": null,
+      "page_id": "969719025451570",
+      "page_is_deleted": false,
+      "page_profile_uri": "https://www.facebook.com/u8du8a.x/",
+      "root_reshared_post": null,
+      "byline": "",
+      "disclaimer_label": null,
+      "page_name": "Example Brand 39",
+      "event": null,
+      "caption": "www.example.com",
+      "cta_text": "Install now",
+      "cards": [],
+      "body": {
+        "text": "Synthetic text 79"
+      },
+      "cta_type": "INSTALL_MOBILE_APP",
+      "display_format": "IMAGE",
+      "link_description": "Synthetic text 80",
+      "link_url": "https://www.example.com/2xb0c7nz2j7q?pid=hyszs7d_cqb&c={{s0s4ga3n.eded}}&af_siteid={{9uz4_8h5jds_hni7}}&af_adset={{n6xzk.4tpg}}&af_ad={{8y.hu5w}}&af_c_id={{9vm7yq8o.cy}}&af_adset_id={{c1spt.6k}}&af_ad_id={{ju.1m}}&af_click_lookback=7d",
+      "images": [
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-2.fna.fbcdn.net/v/t39.35426-6/e7ba171xq_00sjlizwk65jnpzf_3vb6fe7ba171xqx00sj_i.jpg?_nc_cat=104&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=5k5fqqz0ao7uz890lg7saih&_nc_oc=1jlbtybn0g9tvkcwfbx5e75xyf5_0azd1jlbtybn0g9tvkcw-bx5e75xyf5q_a_d1jl&_nc_zt=14&_nc_ht=18pqi0yo.ryyiv-c.87c&_nc_gid=r9q69n6oqd12pku_baanqw&_nc_ss=i0y5p&oh=n8_yyboljx8jzym9-5jysy3k7rjjgn2cn87yyboljx8jzym9t&oe=7495o77z",
+          "watermarked_resized_image_url": ""
+        }
+      ],
+      "page_categories": [
+        "Education Service",
+        "App page"
+      ],
+      "page_like_count": 87859,
+      "title": "Synthetic text 81",
+      "videos": [],
+      "is_reshared": false,
+      "extra_links": [],
+      "extra_texts": [],
+      "extra_images": [],
+      "extra_videos": [],
+      "country_iso_code": null,
+      "brazil_tax_id": null,
+      "additional_info": null,
+      "ec_certificates": []
+    },
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 39",
+    "impressions_with_index": {
+      "impressions_text": null,
+      "impressions_index": -1
+    },
+    "gated_type": "ELIGIBLE",
+    "categories": [
+      "UNKNOWN"
+    ],
+    "is_aaa_eligible": true,
+    "contains_digital_created_media": false,
+    "reach_estimate": null,
+    "currency": "",
+    "spend": null,
+    "end_date": 1791615600,
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "MESSENGER",
+      "THREADS"
+    ],
+    "start_date": 1786863600,
+    "contains_sensitive_content": false,
+    "total_active_time": null,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "fev_info": null,
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  },
+  "DCO": {
+    "ad_archive_id": "812300658910382",
+    "collation_count": 3,
+    "collation_id": "729112600437105",
+    "is_active": false,
+    "page_id": "163211581456162",
+    "page_is_deleted": false,
+    "snapshot": {
+      "branded_content": null,
+      "page_id": "163211581456162",
+      "page_is_deleted": false,
+      "page_profile_uri": "https://www.facebook.com/12729114620330/",
+      "root_reshared_post": null,
+      "byline": "",
+      "disclaimer_label": null,
+      "page_name": "Example Brand 40",
+      "event": null,
+      "caption": "www.example.com",
+      "cta_text": "Learn more",
+      "cards": [
+        {
+          "body": "Synthetic text 99",
+          "cta_type": "LEARN_MORE",
+          "caption": "www.example.com",
+          "link_description": "Synthetic text 83",
+          "link_url": "https://www.example.com/5vfkkx0tsi/f6aqogq9-3mlk1dps",
+          "title": "Synthetic text 100",
+          "cta_text": "Learn More",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/nkyxdgrrt_1hzanwsb3xsi9gxl_ubzqynkyxdgrrt11hza_w.jpg?_nc_cat=102&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=nfxmv7bq3tfqb96n3s85rf1&_nc_oc=ywkcg3nlppscam-yvry4fmb6o9usaf32ywkcg3nlppscamsyvry4f_b6-9usaf32ywk&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=r9q69n6oqd12pku_baanqw&_nc_ss=i0y5p&oh=hr_uohkg0gzg0zto9gjz3uekjvv9a7y3_ryuohkg0gzg0zto9&oe=halq3g97",
+          "watermarked_resized_image_url": ""
+        }
+      ],
+      "body": {
+        "text": "{{product.brand}}"
+      },
+      "cta_type": "LEARN_MORE",
+      "display_format": "DCO",
+      "link_description": "{{product.description}}",
+      "link_url": "https://www.example.com/5vfkkx0tsi/f6aqogq9-3mlk1dps",
+      "images": [],
+      "page_categories": [
+        "Education website"
+      ],
+      "page_like_count": 32743,
+      "title": "{{product.name}}",
+      "videos": [],
+      "is_reshared": false,
+      "extra_links": [],
+      "extra_texts": [],
+      "extra_images": [],
+      "extra_videos": [],
+      "country_iso_code": null,
+      "brazil_tax_id": null,
+      "additional_info": null,
+      "ec_certificates": []
+    },
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 40",
+    "impressions_with_index": {
+      "impressions_text": null,
+      "impressions_index": -1
+    },
+    "gated_type": "ELIGIBLE",
+    "categories": [
+      "UNKNOWN"
+    ],
+    "is_aaa_eligible": true,
+    "contains_digital_created_media": false,
+    "reach_estimate": null,
+    "currency": "",
+    "spend": null,
+    "end_date": 1773644400,
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "MESSENGER",
+      "THREADS"
+    ],
+    "start_date": 1763107200,
+    "contains_sensitive_content": false,
+    "total_active_time": null,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "fev_info": null,
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  },
+  "CAROUSEL": {
+    "ad_archive_id": "333724729651608",
+    "collation_count": 1,
+    "collation_id": "872764613513531",
+    "is_active": false,
+    "page_id": "658136098218425",
+    "page_is_deleted": false,
+    "snapshot": {
+      "branded_content": null,
+      "page_id": "658136098218425",
+      "page_is_deleted": false,
+      "page_profile_uri": "https://www.facebook.com/9d3636oy16b2/",
+      "root_reshared_post": null,
+      "byline": null,
+      "disclaimer_label": null,
+      "page_name": "Example Brand 41",
+      "event": null,
+      "caption": "www.example.com",
+      "cta_text": "Book now",
+      "cards": [
+        {
+          "body": "Synthetic text 119",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 120",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-3.fna.fbcdn.net/fk/v/qi/8n/pcz3/bnpoahe68pzwugu2hd0xz4k2der7reigbnpoahe68pzwugu2hd0x--k2der7reigbnpoahe68pzwugu2hd0-z4k.mp4?_nc_cat=108&_nc_oc=9u6qkaz8otq9djr-wsl6wb39_ycd3lpp9u6qk-z8otq_djrbwsl6wb39xycd3lpp9u6&_nc_sid=mle9yl&_nc_ht=2lrr3.coerm-5.24g.y64mw.kn1&_nc_ohc=7ayu3_unx2myxuc20ke9ruq&efg=cmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk0wrrp6qix5cjjukqn95lhcmsgs5xu8lk%wr&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=2y_z6y6buybwbjnri8euiqhd97ohmq2o2yvz6y6buybwb_nri&oe=bh623v6u",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 121",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 122",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-3.fna.fbcdn.net/fk/v/qi/8n/pcz3/q4am4cbi7_npxldu-agfn4l816dbd2aqq4am4cb-70npxlduvagfn4l816d-d2aqq4am4cbi70npxld-vagfn4l8.mp4?_nc_cat=108&_nc_oc=9870z4554zjqthowkkibr2195b2crsc49870z4554zjqt-owkkibr2195b2crsc4987&_nc_sid=mle9yl&_nc_ht=2lrr3.coerm-5.24g.y64mw.kn1&_nc_ohc=qr3g4wbxd4yena5uawnw6z1&efg=rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksneimmwk07az73k6aew5118rfvhujahksne&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=gz_ft9khflragzttojowvjk07xhme8s4gzcft9khflragztto&oe=h40ixaxg",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 123",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 124",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-2.fna.fbcdn.net/fk/v/qi/8n/pcz3/cb03abtialy97vi_a_n0q9br8kupk1plc_0-ab_ialy97viba8n0q9br8_upk1plcb03abtialy97viba8n0q9b.mp4?_nc_cat=102&_nc_oc=bqjacr9qravxyn-zaim1ogl7-wj7e74jbqjacr9qravxyn7zaim1ogl79wj7e7-jbqj&_nc_sid=mle9yl&_nc_ht=jeamj.qsv4s-8.c42.mfpuj.o46&_nc_ohc=ht406o5tp9n6kzyhhbm2838&efg=8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirepj9h9a6vzkw5u2qe3vcpnp8ysrk9mirep%9h&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=04_qoqz5qwbd7mqnwnu_6j8cz855n7n4047qoqz5qwbd7mqnw&oe=fzodq2dw",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 125",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 126",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-3.fna.fbcdn.net/fk/v/qi/8n/pcz3/o44hfqd9e5ds3s81jax2_meb0nimefm1o44hfqd9e5ds3s81j-x20m-b0nime-m1o44hfqd9e5ds3s81jax20meb.mp4?_nc_cat=104&_nc_oc=43y0engnggoqgmxcmbdm-9mhwuudmpss43y-engnggoqgmxcmbdmo9mhwuudmpss43y&_nc_sid=mle9yl&_nc_ht=2lrr3.coerm-5.24g.y64mw.kn1&_nc_ohc=o_8k8wrs6avco3xatj6lwju&efg=zmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4tzud5tm1zs2ntkarxk4zxzmxfeer52r4t&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=mb_n0bsb-zjooyeoxfkld3t8q4t32b35mbpn0bsbgzjo-yeox&oe=npj278tr",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 127",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 128",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-2.fna.fbcdn.net/fk/v/qi/8n/pcz3/we0cgnk46c4xv7x6o9oan32q9olcri3dwe0-gnk46c4xv7x6o-oan32q9olcri3dwe0cgnk46c4xv7_6o9oan32.mp4?_nc_cat=106&_nc_oc=q6s4xj9eu1oijbrrht7jpv2hxxdu4scyq_s4xj9eu1-ijbrrht7jpv2hxxdu4scyq6s&_nc_sid=mle9yl&_nc_ht=jeamj.qsv4s-8.c42.mfpuj.o46&_nc_ohc=yeqti9h7zro189kmgh4fhft&efg=fg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm0f2322rxp7pemucpm3a8zfg3ykso8zwm%f2&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=j5_3wtllpf6kj4e8vpg7p0_yln7dkot_j5q3wtllpf6kj4e8v&oe=p9inrset",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 129",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 130",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-2.fna.fbcdn.net/fk/v/qi/8n/pcz3/t4zdws03ithk5jsa0cmpuj2fzofq731jt4zdws03ithk5jsa0cmpuj2fzofq731jt4zdws03ithk5jsa0_mpuj2f.mp4?_nc_cat=101&_nc_oc=o1noqlvgrikjnhdxqjw4-516zzbbjkugo1noqlvgrikjnhdxqjw42516zzbbjkugo1n&_nc_sid=mle9yl&_nc_ht=jeamj.qsv4s-8.c42.mfpuj.o46&_nc_ohc=saxd4d75cabinvaa9yvqqy1&efg=60tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj3zwbkzn1yxqkp6pk7ko860tbcepxybmj&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=2c_e6rn7ky6s-26789y87hk508xrrnzd2-_e6rn7ky6s82678&oe=c2eysh93",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 131",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 132",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-3.fna.fbcdn.net/fk/v/qi/8n/pcz3/5p1nji63oa9lz_te0jbfxtt5pezz1zi85p1nji63oa9lz2te0-bfxtt5pezz1zi85p1nji63oa9lz2te0jbfxtt5.mp4?_nc_cat=108&_nc_oc=xukka7w_gqpidkw_co4yv7ijtxc4i54rxukka7w8gqpidkw_co4yv7ij_xc4i54rxuk&_nc_sid=mle9yl&_nc_ht=2lrr3.coerm-5.24g.y64mw.kn1&_nc_ohc=4asq4ankag843s2hzwfot9q&efg=ueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jpr17biq2yp02ll3eup7ukueft8wuww4jp&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=jo_5j78-z1d7n4_yp9nd7anzk-y_gkz3jop5j78qz1d7n4xyp&oe=b57d4lx0",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 133",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 134",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-3.fna.fbcdn.net/fk/v/qi/8n/pcz3/v44y7yprrnrzrmh414a5jarbkb5dyza3v44y7yprrnrzrmh414a5-arbkb5dyza3v44y7yprrn_zrmh414a5jarb.mp4?_nc_cat=104&_nc_oc=b66i0752oive1lo1v65bhhahnl2ze2v5b66i0752oive1lo1v65bhhahnl2ze2v5b66&_nc_sid=mle9yl&_nc_ht=2lrr3.coerm-5.24g.y64mw.kn1&_nc_ohc=terc3fpjc108x6zda44ucl9&efg=9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau398sxg9ftpj4a2gdtgngl9vrz2zu3uau3&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=zz_wsy5dwbl4dj9b3bddmcceymms62ggzz1wsy5dwbl4dj9b3&oe=4eezer3y",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 135",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 136",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-2.fna.fbcdn.net/fk/v/qi/8n/pcz3/n0t5j0aoqonmn625y-mh0hm_vbpi9zjnn0t5j0aoqonmn625yumh0hmjvbpi9zjnn0t5j0aoqo-mn625yumh0hm.mp4?_nc_cat=105&_nc_oc=12mo45ctzi9bbn0twfui5r2z9a7uaz6112mo45ctzi9bbn0twfui5r2z9a7uaz6112m&_nc_sid=mle9yl&_nc_ht=jeamj.qsv4s-8.c42.mfpuj.o46&_nc_ohc=tdeg814vx3k5uzwf47sjeqf&efg=8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaagbuhl8v7ugem7dn7l6cnhc8fdgrudoaag%uh&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=ww_bdvtb4jlxdsrszzvksnnn_ex9hz7gwwdbdvtb4jlxdsrsz&oe=i49k0tmn",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        },
+        {
+          "body": "Synthetic text 137",
+          "cta_type": "BOOK_TRAVEL",
+          "caption": "",
+          "link_description": null,
+          "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+          "title": "Synthetic text 138",
+          "cta_text": "Book Now",
+          "video_hd_url": null,
+          "video_sd_url": "https://video.fbcn7-3.fna.fbcdn.net/fk/v/qi/8n/pcz3/58xcg-ym772lg8miiihnw69aad_0v2bz58xcg4ym772lg8miiihnw69aadp0v2bz58xcg4ym772lg8miiihnw69.mp4?_nc_cat=103&_nc_oc=zspu4fpraz0t_cb430ntr4xdfnb2ge9uzspu4fpraz0twcb430n_r4xdfnb2ge-uzsp&_nc_sid=mle9yl&_nc_ht=2lrr3.coerm-5.24g.y64mw.kn1&_nc_ohc=sf8rrljd1hef398hav0a79s&efg=05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w8t7f9c7z2kwkykqj7jdys05dz8qhb93w%t7&ccb=k1-u&_nc_gid=vr1x02vefr6k4benjs7dty&_nc_ss=i0y5p&_nc_map=uv58sj_rnyllfnkri&_nc_zt=28&oh=06_63i3stcewdila938ossbro993o3_o0-l63i3stcewdila9&oe=5cahmoa5",
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": "",
+          "image_crops": [],
+          "original_image_url": null,
+          "resized_image_url": null,
+          "watermarked_resized_image_url": null
+        }
+      ],
+      "body": {
+        "text": "Synthetic text 139"
+      },
+      "cta_type": "BOOK_TRAVEL",
+      "display_format": "CAROUSEL",
+      "link_description": null,
+      "link_url": "https://www.example.com/?utm_source=fb&utm_medium=tsqs87tw&utm_campaign=dxnxptbegk2it7",
+      "images": [],
+      "page_categories": [
+        "Topic"
+      ],
+      "page_like_count": 53931,
+      "title": "Synthetic text 140",
+      "videos": [],
+      "is_reshared": false,
+      "extra_links": [],
+      "extra_texts": [],
+      "extra_images": [],
+      "extra_videos": [],
+      "country_iso_code": null,
+      "brazil_tax_id": null,
+      "additional_info": null,
+      "ec_certificates": []
+    },
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 41",
+    "impressions_with_index": {
+      "impressions_text": "30K - 35K",
+      "impressions_index": 15
+    },
+    "gated_type": "TAKEN_DOWN",
+    "categories": [
+      "POLITICAL"
+    ],
+    "is_aaa_eligible": false,
+    "contains_digital_created_media": false,
+    "reach_estimate": ">1M",
+    "currency": "USD",
+    "spend": "<$100",
+    "end_date": 1602745200,
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "AUDIENCE_NETWORK",
+      "MESSENGER"
+    ],
+    "start_date": 1602140400,
+    "contains_sensitive_content": false,
+    "total_active_time": null,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "fev_info": null,
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  },
+  "MULTI_IMAGES": {
+    "ad_archive_id": "105345732684314",
+    "collation_count": 1,
+    "collation_id": "1882553565271796",
+    "is_active": false,
+    "page_id": "411205933049582",
+    "page_is_deleted": false,
+    "snapshot": {
+      "branded_content": null,
+      "page_id": "411205933049582",
+      "page_is_deleted": false,
+      "page_profile_uri": "https://www.facebook.com/nubrmj6/",
+      "root_reshared_post": null,
+      "byline": "Example Brand 42",
+      "disclaimer_label": "PAID_FOR_BY",
+      "page_name": "Example Brand 42",
+      "event": null,
+      "caption": null,
+      "cta_text": null,
+      "cards": [],
+      "body": {
+        "text": "Synthetic text 141"
+      },
+      "cta_type": null,
+      "display_format": "MULTI_IMAGES",
+      "link_description": null,
+      "link_url": null,
+      "images": [
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/4t5zybclf_bhm1ae3880qjpqb9_gw0o04t5zybclfvbhm1_e.jpg?_nc_cat=105&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=xjkz0ao2nyor4ejh0wcd7qe&_nc_oc=fl65t092ehmkwpziut92hloqcevle043fl65t092ehmkwpziut92hloqcevle043fl6&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=1g_jzw7q59di9c3qe4cpggw5ahdt8fba1grjz_7q59di9c3qe&oe=ijtylzgs",
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-2.fna.fbcdn.net/v/t39.35426-6/9le9ptt3i_67d6sll2pj5qnhq_4c7oam9le9ptt3iu67d_s.jpg?_nc_cat=105&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=0nq_ribcm6brz8k6wapteit&_nc_oc=n4jd67gfe9e3zbmfm5yh9ixm36a32prsn4jd67gfe9e_zbmfm5yh9ixm36a32p-sn4j&_nc_zt=14&_nc_ht=18pqi0yo.ryyiv-c.87c&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=h2_ydki5i564061tsqjke__7akeibg8e-2yydki5i564061ts&oe=fc2pet1n",
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/rssfr5i8f_ib2pyys9y7uyyigr_avqybrssfr5i8fmib2p_y.jpg?_nc_cat=107&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=awyhkkq4p7ob0edsmeaz2eg&_nc_oc=7oww7t_3g84sc0gx0tnbkjab4ze6hq1k7-ww7t13g84sc0gx0tnbkjab4ze6hq1k7ow&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=fz_xvj6t01tbxssohs03vhiba779w63tfzixvj6t01tbxssoh&oe=cedeeihm",
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/cwvo8iflq_x65hzasvvqju2ecb_stuj9cwvo8iflqvx65h_a.jpg?_nc_cat=108&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=nij5cmpos79ln8sz0c89fmd&_nc_oc=dp7yy7pkcsu0hwszol-xvkp8qfrlz5isdp7yy7pkcsu0hwszolbxvkp8qfrl_5isdp7&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=kw_olpqr997g1r58ofhhub4538dwqb56kwcolpqr997g1r58o&oe=qum8wh7b",
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-2.fna.fbcdn.net/v/t39.35426-6/q9oy2qbpp_ikbf5tqf9f1xt4z_mb3pusq9oy2qbppaik_f.jpg?_nc_cat=101&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=mf7252cumz11o0uqghn307m&_nc_oc=8vzey-4_de3k8x26szek9mywb7lhlpip-vzeym4ede3k8x26szek9mywb_lhlpip8vz&_nc_zt=14&_nc_ht=18pqi0yo.ryyiv-c.87c&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=o6_fpux8you06d-4jobi7im_spauhbqjo67fpux8you06d74j&oe=96u7ghu8",
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/qwci4g7sq_2mrhbzhy74oib1xa_2uttiqwci4g7sqt2m_h.jpg?_nc_cat=100&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=167nay5hjqzcc6ookfoo5fv&_nc_oc=fwskkgerwor9rg2elaciwrrh_lwq_bxpfwskkge-wor9rg2elaciwrrhxlwqobxpfws&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=21_06s2ky6v18xk_auj1ckqcpu9wpnf021s06s2ky6v18xk7a&oe=dgtmkhl1",
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "image_crops": [],
+          "original_image_url": "https://scontent.fbcn7-3.fna.fbcdn.net/v/t39.35426-6/78lsexzhk_wz0yy3aadot26dwy_1ahca78lsexzhkbwz0y_3.jpg?_nc_cat=107&_nc_map=uv58sj_rnyllfnkri&ccb=1-7&_nc_sid=ng1idm&_nc_ohc=h4x96qdnzly6jca6eg-ag3c&_nc_oc=497-ipytqieqatpm8j4-9l-6dor92v_r497vipytqieqatpm8_4b9lr6dor-2vbr497&_nc_zt=14&_nc_ht=i8yki5pw.l8df3-n.ma4&_nc_gid=7l-57706tz60u4dg42a42b&_nc_ss=i0y5p&oh=uj_60mivrp0xjgwcxztrkltr9d2yn4z0_jg60mivrp0xjgwcx&oe=9kgr6g49",
+          "watermarked_resized_image_url": ""
+        }
+      ],
+      "page_categories": [
+        "Nonprofit organization"
+      ],
+      "page_like_count": 10713,
+      "title": null,
+      "videos": [],
+      "is_reshared": false,
+      "extra_links": [],
+      "extra_texts": [],
+      "extra_images": [],
+      "extra_videos": [],
+      "country_iso_code": "US",
+      "brazil_tax_id": "",
+      "additional_info": null,
+      "ec_certificates": []
+    },
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 42",
+    "impressions_with_index": {
+      "impressions_text": "5K - 6K",
+      "impressions_index": 6
+    },
+    "gated_type": "ELIGIBLE",
+    "categories": [
+      "POLITICAL"
+    ],
+    "is_aaa_eligible": false,
+    "contains_digital_created_media": false,
+    "reach_estimate": "1K - 5K",
+    "currency": "USD",
+    "spend": "<$100",
+    "end_date": 1720594800,
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM"
+    ],
+    "start_date": 1718262000,
+    "contains_sensitive_content": false,
+    "total_active_time": null,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  },
+  "TEXT": {
+    "ad_archive_id": "921054077464802",
+    "collation_count": 1,
+    "collation_id": "3957845007417559",
+    "is_active": false,
+    "page_id": "307136416523937",
+    "page_is_deleted": false,
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 43",
+    "impressions_with_index": {
+      "impressions_text": null,
+      "impressions_index": -1
+    },
+    "gated_type": "ELIGIBLE",
+    "categories": [
+      "UNKNOWN"
+    ],
+    "is_aaa_eligible": true,
+    "contains_digital_created_media": false,
+    "reach_estimate": null,
+    "currency": "",
+    "spend": null,
+    "end_date": 1777273200,
+    "publisher_platform": [
+      "FACEBOOK"
+    ],
+    "start_date": 1777186800,
+    "contains_sensitive_content": false,
+    "total_active_time": 64693,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "fev_info": null,
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  },
+  "DPA": {
+    "ad_archive_id": "288160106456683",
+    "collation_count": null,
+    "collation_id": null,
+    "is_active": false,
+    "page_id": "819503908369929",
+    "page_is_deleted": false,
+    "snapshot": {
+      "branded_content": null,
+      "page_id": "819503908369929",
+      "page_is_deleted": false,
+      "page_profile_uri": "https://www.facebook.com/z8kgl4pmb7f/",
+      "root_reshared_post": null,
+      "byline": null,
+      "disclaimer_label": null,
+      "page_name": "Example Brand 44",
+      "event": null,
+      "caption": "www.example.com",
+      "cta_text": "Shop now",
+      "cards": [
+        {
+          "body": "Synthetic text 145",
+          "cta_type": "SHOP_NOW",
+          "caption": "www.example.com",
+          "link_description": "Synthetic text 146",
+          "link_url": "https://www.example.com/dk/da/p/biqjvi81-9y5lr0v9l4m-br08e6-7wqqbiqj/",
+          "title": "Synthetic text 147",
+          "cta_text": "Shop Now",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "body": "Synthetic text 145",
+          "cta_type": "SHOP_NOW",
+          "caption": "www.example.com",
+          "link_description": "",
+          "link_url": "https://www.example.com/dk/da/p/w3olf-mpbu74-zfbrtrod-bc3epib3/",
+          "title": "Synthetic text 148",
+          "cta_text": "Shop Now",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "body": "Synthetic text 145",
+          "cta_type": "SHOP_NOW",
+          "caption": "www.example.com",
+          "link_description": "Synthetic text 149",
+          "link_url": "https://www.example.com/dk/da/p/j0q6-rhu-fzlrczi-3h83xnch8j-oq59j0q6-rhuc-zlrc-i93h83xn/",
+          "title": "Synthetic text 150",
+          "cta_text": "Shop Now",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "body": "Synthetic text 145",
+          "cta_type": "SHOP_NOW",
+          "caption": "www.example.com",
+          "link_description": "Synthetic text 151",
+          "link_url": "https://www.example.com/dk/da/p/cx2ia4g1-fqqssssp20-0j8hpnto-3vpc-2ia4g1df/",
+          "title": "Synthetic text 152",
+          "cta_text": "Shop Now",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "body": "Synthetic text 145",
+          "cta_type": "SHOP_NOW",
+          "caption": "www.example.com",
+          "link_description": "Synthetic text 153",
+          "link_url": "https://www.example.com/dk/da/p/3q46e5-5fvlarf-lcyq-s4b8cf8f/",
+          "title": "Synthetic text 154",
+          "cta_text": "Shop Now",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "watermarked_resized_image_url": ""
+        },
+        {
+          "body": "Synthetic text 145",
+          "cta_type": "SHOP_NOW",
+          "caption": "www.example.com",
+          "link_description": "Synthetic text 155",
+          "link_url": "https://www.example.com/dk/da/p/sc187aqm-xxfs-mt4-m6x-l99vj-d8og-c187aqm7/",
+          "title": "Synthetic text 156",
+          "cta_text": "Shop Now",
+          "video_hd_url": null,
+          "video_preview_image_url": null,
+          "video_sd_url": null,
+          "watermarked_video_hd_url": null,
+          "watermarked_video_sd_url": null,
+          "image_crops": [],
+          "watermarked_resized_image_url": ""
+        }
+      ],
+      "body": {
+        "text": "Synthetic text 145"
+      },
+      "cta_type": "SHOP_NOW",
+      "display_format": "DPA",
+      "link_description": null,
+      "link_url": "https://www.example.com/dk/da/",
+      "images": [],
+      "page_categories": [
+        "Furniture",
+        "Furniture",
+        "Shopping Mall"
+      ],
+      "page_like_count": 34267437,
+      "title": "{{product.name}} {{product.description}}",
+      "videos": [],
+      "is_reshared": false,
+      "extra_links": [],
+      "extra_texts": [],
+      "extra_images": [],
+      "extra_videos": [],
+      "country_iso_code": null,
+      "brazil_tax_id": null,
+      "additional_info": null,
+      "ec_certificates": []
+    },
+    "has_user_reported": false,
+    "report_count": null,
+    "menu_items": [],
+    "state_media_run_label": null,
+    "page_name": "Example Brand 44",
+    "impressions_with_index": {
+      "impressions_text": null,
+      "impressions_index": -1
+    },
+    "gated_type": "ELIGIBLE",
+    "categories": [
+      "UNKNOWN"
+    ],
+    "is_aaa_eligible": true,
+    "contains_digital_created_media": false,
+    "reach_estimate": null,
+    "currency": "",
+    "spend": null,
+    "end_date": 1771574400,
+    "publisher_platform": [
+      "FACEBOOK",
+      "INSTAGRAM",
+      "MESSENGER"
+    ],
+    "start_date": 1731916800,
+    "contains_sensitive_content": false,
+    "total_active_time": null,
+    "regional_regulation_data": {
+      "finserv": {
+        "is_deemed_finserv": false,
+        "is_limited_delivery": false
+      },
+      "tw_anti_scam": {
+        "is_limited_delivery": false
+      }
+    },
+    "hide_data_status": "NONE",
+    "fev_info": null,
+    "ad_id": null,
+    "targeted_or_reached_countries": []
+  }
+}

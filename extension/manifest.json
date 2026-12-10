@@ -1,0 +1,130 @@
+{
+  "manifest_version": 3,
+  "name": "AdVault: save ads",
+  "short_name": "AdVault",
+  "description": "Save ads you find online to your team's AdVault library in one click.",
+  "version": "1.0.7",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "AdVault",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://advault-api.example.com/*",
+    "https://advault.example.com/*",
+    "https://securetoken.googleapis.com/*",
+    "https://*.facebook.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.tiktok.com/*",
+    "https://*.tiktokcdn.com/*",
+    "https://*.tiktokcdn-us.com/*",
+    "https://*.tiktokcdn-eu.com/*",
+    "https://*.tiktokv.com/*",
+    "https://*.ibyteimg.com/*",
+    "https://*.byteimg.com/*",
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.pinterest.com/*",
+    "https://*.pinterest.co.uk/*",
+    "https://*.pinterest.ca/*",
+    "https://*.pinterest.de/*",
+    "https://*.pinterest.fr/*",
+    "https://*.pinterest.es/*",
+    "https://*.pinterest.com.au/*",
+    "https://*.pinimg.com/*",
+    "https://*.linkedin.com/*",
+    "https://*.licdn.com/*",
+    "https://*.youtube.com/*",
+    "https://*.ytimg.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.facebook.com/ads/library*",
+        "https://web.facebook.com/ads/library*",
+        "https://ads.tiktok.com/*",
+        "https://library.tiktok.com/*",
+        "https://www.tiktok.com/*",
+        "https://www.instagram.com/*",
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.com.au/*",
+        "https://www.youtube.com/*",
+        "https://www.linkedin.com/ad-library*"
+      ],
+      "js": [
+        "src/page/hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/ads/library*",
+        "https://web.facebook.com/ads/library*"
+      ],
+      "js": [
+        "src/lib/extract.js",
+        "src/content/core.js",
+        "src/content/ui.js",
+        "src/content/meta.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://ads.tiktok.com/*",
+        "https://library.tiktok.com/*",
+        "https://www.tiktok.com/*",
+        "https://www.instagram.com/*",
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.com.au/*",
+        "https://www.youtube.com/*",
+        "https://www.linkedin.com/ad-library*"
+      ],
+      "js": [
+        "src/lib/extract.js",
+        "src/lib/platforms.js",
+        "src/content/core.js",
+        "src/content/ui.js",
+        "src/content/others.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://advault.example.com/*"
+      ],
+      "js": [
+        "src/content/site-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

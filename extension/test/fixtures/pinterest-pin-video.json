@@ -1,0 +1,634 @@
+[
+ {
+  "request": {
+   "queryID": "c0gsj6tp1w127byyyyg0tbxjmaqgpei1c0gsj6tp1w127byyyyg0tbxjmaqgpei1",
+   "variables": {
+    "isAuth": false,
+    "isAuthDesktop": false,
+    "isDesktop": true,
+    "isUnauth": true,
+    "pinId": "517837113979632847",
+    "shouldPrefetchStoryPinFragment": false
+   }
+  },
+  "response": {
+   "data": {
+    "v3GetPinQueryv2": {
+     "__typename": "PinResponse",
+     "data": {
+      "adData": null,
+      "description": "Synthetic text 63",
+      "dominantColor": "#544f56",
+      "embed": null,
+      "gridDescription": "Synthetic text 63",
+      "gridTitle": "Synthetic text 64",
+      "images_236x": {
+       "dominantColor": null,
+       "height": 419,
+       "type": null,
+       "url": "https://i.pinimg.com/236x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "width": 236
+      },
+      "imageSignature": "dbzqj7z1u3t3posozou3i2ld67tu58fl",
+      "isEligibleForPdp": false,
+      "richSummary": null,
+      "richMetadata": null,
+      "storyPinDataId": null,
+      "seoTitle": "Synthetic text 65",
+      "videoStatus": null,
+      "videos": {
+       "videoUrls": [
+        "https://v1.pinimg.com/videos/iht/s5f-bn1h21t-ef-h/61/19/ui/73bw73ci4t66ufs1ybge8b7zb09jt3e9.m3u8",
+        "https://v1.pinimg.com/videos/iht/hls/61/19/ui/n39883ucyzwsfw13mjunrv3qsh6kamqb_39.m3u8",
+        "https://v1.pinimg.com/videos/iht/gz356n5p3/61/19/ui/xp5f3iwunnjaenasdc4v6jaf6nt24zj6_p5f3.mp4",
+        "https://v1.pinimg.com/videos/iht/gz356n5p3/61/19/ui/xp5f3iwunnjaenasdc4v6jaf6nt24zj6_p5f3.mp4",
+        "https://v1.pinimg.com/videos/iht/hhg-xpkh4pz-e1/61/19/ui/73bw73ci4t66ufs1ybge8b7zb09jt3e9.m3u8"
+       ],
+       "id": "2deqbhp8tnnsdmdvxm3lnahmylspt7o62d==",
+       "entityId": "7358911428076928121",
+       "videoList": {
+        "vHLSV4": {
+         "captionsUrls": null,
+         "duration": 90000,
+         "height": 1280,
+         "width": 720,
+         "url": "https://v1.pinimg.com/videos/iht/hls/61/19/ui/n39883ucyzwsfw13mjunrv3qsh6kamqb_39.m3u8"
+        },
+        "v720P": {
+         "captionsUrls": null,
+         "duration": 90000,
+         "height": 1280,
+         "width": 720,
+         "url": "https://v1.pinimg.com/videos/iht/hio7rj/61/19/ui/xp5f3iwunnjaenasdc4v6jaf6nt24zj6_p5f3.mp4"
+        },
+        "__typename": "VideoList"
+       },
+       "signature": "Synthetic text 66"
+      },
+      "entityId": "517837113979632847",
+      "isUnsafeForAd": false,
+      "pinJoin": {
+       "seoRelatedInterests": [
+        {
+         "name": "Example Brand 17",
+         "url": "/ideas/edznollkzq-h50-58u9-pc4w/520889212894/"
+        },
+        {
+         "name": "Example Brand 18",
+         "url": "/ideas/7p2j0pr-70wx/444082196038/"
+        },
+        {
+         "name": "Example Brand 19",
+         "url": "/ideas/rbcr-pc4uc-aac9q/118381706208/"
+        }
+       ],
+       "interestForGoldenSet": {
+        "interestId": "334869579091",
+        "name": "Example Brand 13",
+        "pinIds": [
+         "191583881199142",
+         "346324729471701362",
+         "988239400082943"
+        ]
+       },
+       "seoBreadcrumbs": [
+        {
+         "name": "Example Brand 12",
+         "url": ""
+        },
+        {
+         "name": "Example Brand 13",
+         "url": ""
+        }
+       ],
+       "canonicalPin": {
+        "entityId": "192866203916664963",
+        "id": "7ntxx61zk5teacrplc9aqyt1vrm0y6=="
+       },
+       "seoCanonicalDomain": "in.pinterest.com",
+       "seoCanonicalUrl": "/pin/e-lo1hb3r-86lmhh2146yav0-dry80--eolo1hb3rv86lmhh21/"
+      },
+      "board": {
+       "collaboratedByMe": false,
+       "collaboratorPermissions": null,
+       "entityId": "158252168818419068",
+       "isCollaborative": false,
+       "owner": {
+        "entityId": "710923611555167041",
+        "id": "cb29thqjeqmcp9atn50w8uzc4f565ud="
+       },
+       "url": "/z6eyiebd5w33k7hd/hwbd4ejzx/",
+       "id": "4j7s2d4pmftri0kvlnch8xl85h5nj19x",
+       "followedByMe": false
+      },
+      "closeupAttribution": {
+       "fullName": "Example Brand 32",
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud=",
+       "firstName": "Example Brand 32"
+      },
+      "commentsDisabled": false,
+      "createdAt": "Sat, 15 Mar 2025 08:01:44 +0000",
+      "domain": "Uploaded by user",
+      "isDownstreamPromotion": false,
+      "isEligibleForAggregatedComments": true,
+      "isGoLinkless": false,
+      "isInstagramApi": false,
+      "isPromoted": false,
+      "isV1IdeaPin": null,
+      "isViewerRestricted": false,
+      "hasHiddenInnerPin": false,
+      "link": null,
+      "linkDomain": null,
+      "linkUserWebsite": null,
+      "mobileLink": null,
+      "nativeCreator": {
+       "__typename": "User",
+       "websiteUrl": "http://www.example.com",
+       "isPrimaryWebsiteVerified": false,
+       "isDirectToSiteAllowed": false,
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud=",
+       "isVerifiedMerchant": false,
+       "firstName": "Example Brand 32",
+       "fullName": "Example Brand 32",
+       "username": "examplebrand12"
+      },
+      "pinnedToBoard": null,
+      "pinner": {
+       "domainUrl": "www.example.com",
+       "domainVerified": false,
+       "entityId": "710923611555167041",
+       "blockedByMe": false,
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud=",
+       "connectionType": "Cable/DSL",
+       "isVerifiedMerchant": false,
+       "explicitlyFollowedByMe": false
+      },
+      "promotedIsRemovable": false,
+      "isThirdPartyAd": false,
+      "recommendationReason": null,
+      "section": null,
+      "shouldOpenInStream": false,
+      "storyPinData": null,
+      "thirdPartyPinOwner": null,
+      "trackedLink": null,
+      "utmLink": null,
+      "trackingParams": "yi27rn2t65wzwl9nranhqdil16a0mpg2yi27rn2t65wzwl9nranhqdil16a0mp",
+      "originPinner": null,
+      "topInterest": 3,
+      "imageSpec_236x": {
+       "url": "https://i.pinimg.com/236x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "images_orig": {
+       "__typename": "ImageDetails",
+       "url": "https://i.pinimg.com/originals/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "isHidden": false,
+      "isUnsafe": false,
+      "promoter": null,
+      "seoAltText": "Synthetic text 67",
+      "images_136x136": {
+       "height": 136,
+       "width": 136,
+       "url": "https://i.pinimg.com/136x136/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "shuffle": null,
+      "images_60x60": {
+       "url": "https://i.pinimg.com/60x60/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "images_170x": {
+       "url": "https://i.pinimg.com/236x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "images_474x": {
+       "url": "https://i.pinimg.com/474x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 842,
+       "width": 474
+      },
+      "images_564x": {
+       "url": "https://i.pinimg.com/564x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 1002,
+       "width": 564
+      },
+      "images_736x": {
+       "url": "https://i.pinimg.com/736x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 1280,
+       "width": 720
+      },
+      "images_600x315": {
+       "url": "https://i.pinimg.com/600x315/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "carouselData": null,
+      "digitalMediaSourceType": null,
+      "isViewedByOwnerOrEmployeeOrPartnerOfBusiness": null,
+      "visualObjects": [
+       {
+        "isStela": null,
+        "h": 0.669375,
+        "w": 0.94,
+        "x": 0.03,
+        "y": 0.016875
+       }
+      ],
+      "creativeOverlayImages": null,
+      "shouldMute": false,
+      "title": "Synthetic text 64",
+      "musicAttributions": [],
+      "closeupUnifiedTitle": "Synthetic text 64",
+      "linkUtmApplicableAndReplaced": 0,
+      "category": "",
+      "isOosProduct": false,
+      "isStaleProduct": false,
+      "shoppingFlags": [],
+      "repinCount": 2736,
+      "seoNoindexReason": null,
+      "seoDescription": "Synthetic text 68",
+      "seoUrl": "/pin/517837113979632847/",
+      "imageLargeUrl": "https://i.pinimg.com/1200x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+      "isVideo": false,
+      "shuffleAsset": null,
+      "linkId": null,
+      "isEligibleForImageDownload": true,
+      "collectionPin": null,
+      "__typename": "Pin",
+      "id": "2w4dd13gmztohyvzn4ycjeu13mmopp=="
+     }
+    }
+   }
+  }
+ },
+ {
+  "request": {
+   "queryID": "51kq00ytbd2a0ma3we6lqvqwpkrueh9l51kq00ytbd2a0ma3we6lqvqwpkrueh9l",
+   "variables": {
+    "isAuth": false,
+    "isAuthDesktop": false,
+    "isDesktop": true,
+    "isUnauth": true,
+    "pinId": "517837113979632847",
+    "shouldDefer": false,
+    "shouldFetchAIInsight": false,
+    "shouldFetchDesktopShoppingModule": false,
+    "shouldFetchMobileShoppingModule": false,
+    "shouldFetchUnauthAmazonModule": false,
+    "shouldShowSeoDrawerOption": true
+   }
+  },
+  "response": {
+   "data": {
+    "v3GetPinQueryv2": {
+     "__typename": "PinResponse",
+     "data": {
+      "entityId": "517837113979632847",
+      "aggregatedPinData": {
+       "entityId": "4345653063626476110",
+       "id": "0283b0nctn8ja2oqad6cglly6nozokdz0283b0nctn8ja2oqad==",
+       "aggregatedStats": {
+        "saves": 14877
+       },
+       "commentCount": 336,
+       "didItData": {
+        "imagesCount": 1
+       },
+       "isShopTheLook": false
+      },
+      "isEligibleForPdp": false,
+      "isEligibleForAggregatedComments": true,
+      "isEligibleForImageDownload": true,
+      "pinner": {
+       "blockedByMe": false,
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud=",
+       "__typename": "User",
+       "explicitlyFollowedByMe": false,
+       "fullName": "Example Brand 32",
+       "username": "examplebrand12",
+       "entityId": "710923611555167041",
+       "imageSmallUrl": "https://i.pinimg.com/fnik2_ce/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "imageMediumUrl": "https://i.pinimg.com/umk18_pa/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "isVerifiedMerchant": false,
+       "followerCount": 97049,
+       "imageLargeUrl": "https://i.pinimg.com/ic9frax_c4/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "verifiedIdentity": {
+        "verified": null
+       }
+      },
+      "isGoLinkless": false,
+      "richMetadata": null,
+      "promotedIsRemovable": false,
+      "totalReactionCount": 15114,
+      "__typename": "Pin",
+      "recommendationReason": null,
+      "trackingParams": "yi27rn2t65wzwl9nranhqdil16a0mpg2yi27rn2t65wzwl9nranhqdil16a0mp",
+      "seeMoreUserFeedback": null,
+      "category": "",
+      "unauthOnPageDescription": "Synthetic text 63",
+      "isThirdPartyAd": false,
+      "description": "Synthetic text 63",
+      "digitalMediaSourceType": null,
+      "genAiTopics": null,
+      "gridTitle": "Synthetic text 64",
+      "isPromoted": false,
+      "isUnsafeForComments": false,
+      "link": null,
+      "pinJoin": {
+       "visualAnnotation": [
+        "Synthetic text 69",
+        "Synthetic text 70",
+        "Synthetic text 71"
+       ],
+       "seoBreadcrumbs": [
+        {
+         "__typename": "SeoBreadcrumbs",
+         "name": "Example Brand 12",
+         "url": ""
+        },
+        {
+         "__typename": "SeoBreadcrumbs",
+         "name": "Example Brand 13",
+         "url": ""
+        }
+       ],
+       "shoppingKlpUrls": null,
+       "interlinkEntries": null,
+       "annotationsWithLinksArray": [
+        {
+         "name": "Example Brand 33",
+         "url": "/ideas/srvb-qr3-4vcok-es72-3w84bz/167016298459/"
+        },
+        {
+         "name": "Example Brand 34",
+         "url": "/ideas/bfbb-1fkn-n01z-egndg/289587938257/"
+        },
+        {
+         "name": "Example Brand 35",
+         "url": "/ideas/jnro-x3c7-tfvy-uafk-jmkdjr4ix1/863259860414/"
+        }
+       ],
+       "seoRelatedInterests": [
+        {
+         "name": "Example Brand 17",
+         "url": "/ideas/edznollkzq-h50-58u9-pc4w/520889212894/"
+        },
+        {
+         "name": "Example Brand 18",
+         "url": "/ideas/7p2j0pr-70wx/444082196038/"
+        },
+        {
+         "name": "Example Brand 19",
+         "url": "/ideas/rbcr-pc4uc-aac9q/118381706208/"
+        }
+       ],
+       "seoCanonicalDomain": "in.pinterest.com",
+       "seoCanonicalUrl": "/pin/e-lo1hb3r-86lmhh2146yav0-dry80--eolo1hb3rv86lmhh21/"
+      },
+      "richSummary": null,
+      "storyPinData": null,
+      "storyPinDataId": null,
+      "title": "Synthetic text 64",
+      "videos": {
+       "videoList": {
+        "__typename": "VideoList",
+        "vHLSV3MOBILE": {
+         "__typename": "VideoDetail",
+         "thumbnail": "https://i.pinimg.com/videos/w0aqb0fci1/originals/61/19/ui/iuo6bx1zf3cc3zkeghhvnlb2q1m04efk.uo6bx1z.jpg",
+         "width": 720,
+         "height": 1280,
+         "url": "https://v1.pinimg.com/videos/iht/hls/61/19/ui/n39883ucyzwsfw13mjunrv3qsh6kamqb_39.m3u8"
+        },
+        "vHLSV4": {
+         "__typename": "VideoDetail",
+         "thumbnail": "https://i.pinimg.com/videos/w0aqb0fci1/originals/61/19/ui/iuo6bx1zf3cc3zkeghhvnlb2q1m04efk.uo6bx1z.jpg",
+         "width": 720,
+         "height": 1280,
+         "url": "https://v1.pinimg.com/videos/iht/hls/61/19/ui/n39883ucyzwsfw13mjunrv3qsh6kamqb_39.m3u8",
+         "duration": 90000
+        },
+        "v720P": {
+         "__typename": "VideoDetail",
+         "thumbnail": "https://i.pinimg.com/videos/w0aqb0fci1/originals/61/19/ui/iuo6bx1zf3cc3zkeghhvnlb2q1m04efk.uo6bx1z.jpg",
+         "width": 720,
+         "height": 1280,
+         "url": "https://v1.pinimg.com/videos/iht/hio7rj/61/19/ui/xp5f3iwunnjaenasdc4v6jaf6nt24zj6_p5f3.mp4",
+         "duration": 90000
+        }
+       },
+       "id": "2deqbhp8tnnsdmdvxm3lnahmylspt7o62d==",
+       "duration": 90000,
+       "entityId": "7358911428076928121",
+       "videoListForCaptions": {
+        "v720P": {
+         "captionsUrls": null
+        },
+        "vHLSV4": {
+         "captionsUrls": null
+        }
+       },
+       "seoViewCount": "1832091"
+      },
+      "adData": null,
+      "adMatchReason": 0,
+      "adTargetingAttribution": null,
+      "board": {
+       "name": "Example Brand 36",
+       "url": "/z6eyiebd5w33k7hd/hwbd4ejzx/",
+       "id": "4j7s2d4pmftri0kvlnch8xl85h5nj19x",
+       "entityId": "158252168818419068",
+       "imageThumbnailUrl": "https://i.pinimg.com/jh5kfx/qclumssgov4juzb1o2_w45fj_19sbyb5qc_umss-ov-ju-b1-2j-45_jm19s_yb.jpg",
+       "imageCoverUrl": "https://i.pinimg.com/200x150/32/j1/55/av3axplf88sitcqd7acybil4a0y57338.jpg",
+       "pinCount": 956,
+       "sectionCount": 0,
+       "boardOrderModifiedAt": "Mon, 20 Jul 2026 09:10:11 +0000",
+       "coverImageSpec_236x": {
+        "url": "https://i.pinimg.com/236x/32/j1/55/av3axplf88sitcqd7acybil4a0y57338.jpg"
+       },
+       "coverImageSpec_400x300": {
+        "url": "https://i.pinimg.com/400x300/32/j1/55/av3axplf88sitcqd7acybil4a0y57338.jpg"
+       },
+       "coverImageSpec_216x146": {
+        "url": "https://i.pinimg.com/216x146/32/j1/55/av3axplf88sitcqd7acybil4a0y57338.jpg"
+       },
+       "imageCoverHdUrl": "https://i.pinimg.com/474x/32/j1/55/av3axplf88sitcqd7acybil4a0y57338.jpg",
+       "followedByMe": false,
+       "owner": {
+        "entityId": "710923611555167041",
+        "id": "cb29thqjeqmcp9atn50w8uzc4f565ud="
+       },
+       "collaboratedByMe": false,
+       "privacy": "public",
+       "layout": "default",
+       "isCollaborative": false
+      },
+      "isEligibleForPromotedPartnership": false,
+      "promotedPartnershipAdvertiserName": null,
+      "promotedPartnershipAttributionName": null,
+      "promotedIsPersonalized": null,
+      "promoter": null,
+      "sourceInterest": null,
+      "isDownstreamPromotion": false,
+      "images_60x60": {
+       "url": "https://i.pinimg.com/60x60/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "images_136x136": {
+       "url": "https://i.pinimg.com/136x136/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "images_170x": {
+       "url": "https://i.pinimg.com/236x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 419,
+       "width": 236
+      },
+      "images_236x": {
+       "url": "https://i.pinimg.com/236x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 419,
+       "width": 236
+      },
+      "images_474x": {
+       "url": "https://i.pinimg.com/474x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 842,
+       "width": 474
+      },
+      "images_564x": {
+       "url": "https://i.pinimg.com/564x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 1002,
+       "width": 564
+      },
+      "images_736x": {
+       "url": "https://i.pinimg.com/736x/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 1280,
+       "width": 720
+      },
+      "images_600x315": {
+       "url": "https://i.pinimg.com/600x315/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg"
+      },
+      "images_orig": {
+       "url": "https://i.pinimg.com/originals/ox/71/bm/dbzqj7z1u3t3posozou3i2ld67tu58fl.jpg",
+       "height": 1280,
+       "width": 720,
+       "__typename": "ImageDetails"
+      },
+      "embed": null,
+      "advertiserId": null,
+      "campaignId": null,
+      "pinPromotionId": null,
+      "pinnabilityMultiScoresStringified": null,
+      "interestItemIdStr": null,
+      "userInterestCluster": null,
+      "adTargetingAttributionReasons": null,
+      "gridAttribution": null,
+      "nativeCreator": {
+       "entityId": "710923611555167041",
+       "fullName": "Example Brand 32",
+       "imageMediumUrl": "https://i.pinimg.com/umk18_pa/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "imageSmallUrl": "https://i.pinimg.com/fnik2_ce/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "username": "examplebrand12",
+       "isVerifiedMerchant": false,
+       "verifiedIdentity": {
+        "verified": null
+       },
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud=",
+       "blockedByMe": false,
+       "explicitlyFollowedByMe": false,
+       "followerCount": 97049,
+       "imageLargeUrl": "https://i.pinimg.com/ic9frax_c4/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "profileUrl": "https://www.pinterest.com/z6eyiebd5w33k7hd/"
+      },
+      "sponsorship": null,
+      "shareCount": 2244,
+      "reactionCountsData": [
+       {
+        "reactionCount": 15358,
+        "reactionType": 1
+       }
+      ],
+      "carouselData": null,
+      "unauthOnGridTitle": "Synthetic text 64",
+      "linkDomain": null,
+      "originPinner": null,
+      "imageSignature": "dbzqj7z1u3t3posozou3i2ld67tu58fl",
+      "mobileLink": null,
+      "trackedLink": null,
+      "utmLink": null,
+      "linkUtmApplicableAndReplaced": 0,
+      "domain": "Uploaded by user",
+      "isOosProduct": false,
+      "isStaleProduct": false,
+      "shoppingFlags": [],
+      "method": "pin_scheduling",
+      "promotedIsLeadAd": false,
+      "reactionByMe": 0,
+      "commentsDisabled": false,
+      "shuffle": null,
+      "isActiveAd": false,
+      "closeupUnifiedDescription": "Synthetic text 63",
+      "closeupUnifiedTitle": "Synthetic text 64",
+      "canDeleteDidItAndComments": false,
+      "isRepin": false,
+      "collectionPin": null,
+      "productPinData": null,
+      "isVideo": false,
+      "closeupUnifiedAttribution": {
+       "entityId": "710923611555167041",
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud=",
+       "__typename": "User",
+       "imageMediumUrl": "https://i.pinimg.com/umk18_pa/nt/5p/bd/b040bju0p48ws9gteye3ptc8mebn3yqi.jpg",
+       "followerCount": 97049,
+       "followedByMe": false,
+       "username": "examplebrand12",
+       "isAdsOnlyProfile": false,
+       "adsOnlyProfileSite": null,
+       "isVerifiedMerchant": false,
+       "fullName": "Example Brand 32",
+       "verifiedIdentity": {
+        "verified": null
+       }
+      },
+      "creatorClass": null,
+      "promotedLeadForm": null,
+      "doneByMe": false,
+      "closeupAttribution": {
+       "entityId": "710923611555167041",
+       "username": "examplebrand12",
+       "id": "cb29thqjeqmcp9atn50w8uzc4f565ud="
+      },
+      "isHidden": false,
+      "isUnsafe": false,
+      "isViewedByOwnerOrEmployeeOrPartnerOfBusiness": null,
+      "visualObjects": [
+       {
+        "isStela": null,
+        "h": 0.669375,
+        "w": 0.94,
+        "x": 0.03,
+        "y": 0.016875
+       }
+      ],
+      "boostAdsData": null,
+      "hasActiveBoostAds": false,
+      "affiliateDisclosure": null,
+      "affiliateLink": null,
+      "shipsToUserCountry": false,
+      "isQuickPromotableByPinner": false,
+      "hasBeenBoostPromoted": false,
+      "attribution": null,
+      "mediaAttribution": null,
+      "pinAdditionalNote": null,
+      "translations": null,
+      "descriptionLinks": [],
+      "userMentionTags": null,
+      "unauthOnPageTitle": "Synthetic text 64",
+      "seoNoindexReason": null,
+      "isUnsafeForAd": false,
+      "createdAt": "Sat, 15 Mar 2025 08:01:44 +0000",
+      "repinCount": 2736,
+      "seoDescription": "Synthetic text 68",
+      "seoTitle": "Synthetic text 65",
+      "seoUrl": "/pin/517837113979632847/",
+      "descriptionHtml": "Synthetic text 63",
+      "priceCurrency": "USD",
+      "id": "2w4dd13gmztohyvzn4ycjeu13mmopp=="
+     }
+    }
+   },
+   "extensions": {
+    "is_final": true
+   }
+  }
+ }
+]

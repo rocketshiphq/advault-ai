@@ -1,0 +1,88 @@
+{
+  "hosting": [
+    {
+      "target": "advault",
+      "public": "web",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "redirects": [],
+      "rewrites": [
+        {
+          "source": "/api/**",
+          "run": {
+            "serviceId": "advault-backend",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firebasestorage.googleapis.com https://storage.googleapis.com https://www.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://storage.googleapis.com https://*.googleusercontent.com; media-src 'self' blob: https://firebasestorage.googleapis.com https://storage.googleapis.com; style-src 'self' 'unsafe-inline'; frame-src https://__FIREBASE_AUTH_DOMAIN__ https://accounts.google.com https://apis.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=300"
+            }
+          ]
+        },
+        {
+          "source": "/auth/workspace/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            }
+          ]
+        }
+      ],
+      "ignore": [
+        "test/**"
+      ]
+    }
+  ],
+  "firestore": [
+    {
+      "database": "advault",
+      "rules": "firebase/firestore.rules"
+    }
+  ],
+  "storage": [
+    {
+      "target": "advault",
+      "rules": "firebase/storage.rules"
+    }
+  ]
+}

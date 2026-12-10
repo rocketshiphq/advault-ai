@@ -1,0 +1,53 @@
+{
+ "data": [
+  {
+   "id": "8522172627422688",
+   "name": "Example Brand 4",
+   "audit_status": "1",
+   "type": "2",
+   "first_shown_date": 1785283200000,
+   "last_shown_date": 1792454400000,
+   "videos": [
+    {
+     "video_url": "https://library.tiktok.com/api/v1/cdn/3911639994/video/pgjnxdfustc1jy4ksnkpif6x4htqfbdppgjnxdfustc1jy4ksnkpif6x4htqfbdppgjnxdfustc1jy4ksnkpif6x4htqfbdppgjnxdfustc1jy4ksnkpif6x4htqfbdppgjnxdfustc1jy==/k8629ba7-4uws-ds1j-jwor-7jee02twk862?VExpiration=7679912304&VSignature=9xplaxw8e3hp53gj8vy6p5&a=190494&bt=235&btag=zt51trf3f&bti=ehalg37r8vo3&ft=.h5tc8zcjvhtaissuownld&l=yic0fz1jc63e7f5ooacadhupn6n6xoz8yi&mime_type=g1zdg_2yn&rc=tfthq8tvy5js7iikicx6y4l8933w5dlctfthq8tvy5js7iikicx6y4l8933w5dlctfthq8tvy5js7iikicx6y4l8933w5d%ct%th&signature=47rnrmhlmzelkcttr84l4mh2dwhvr2il47rnrmhlmze%kc&vvpl=1",
+     "cover_img": "https://p16-common-sign.tiktokcdn.com/gp3-8vbss-b-wrpiswvt-ad/nlnklfa4q2fqpvlpa28xh4zx11o2aykbnlnklf~4q2f-pvlpa28-h4zx11.jpeg?dr=14582&refresh_token=sgtlhpe0&x-expires=2445105460&x-signature=eshp9u5nsbpy85iuhqcw3dnvqzf%8f&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+    }
+   ],
+   "estimated_audience": "-",
+   "spent": "",
+   "impression": 0,
+   "show_mode": 1,
+   "image_urls": [
+    "https://p16-common-sign.tiktokcdn.com/gp3-8vbss-b-wrpiswvt-ad/nlnklfa4q2fqpvlpa28xh4zx11o2aykbnlnklf~4q2f-pvlpa28-h4zx11.jpeg?dr=14582&refresh_token=sgtlhpe0&x-expires=2445105460&x-signature=eshp9u5nsbpy85iuhqcw3dnvqzf%8f&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+   ],
+   "rejection_info": null,
+   "sor_audit_status": "1",
+   "title": "Synthetic text 36",
+   "subject": "Apps"
+  },
+  {
+   "id": "7647361754563941",
+   "name": "Example Brand 5",
+   "audit_status": "1",
+   "type": "2",
+   "first_shown_date": 1791936000000,
+   "last_shown_date": 1792454400000,
+   "videos": [],
+   "estimated_audience": "10K-100K",
+   "spent": "",
+   "impression": 0,
+   "show_mode": 2,
+   "image_urls": [
+    "https://p16-common-sign.tiktokcdn.com/wt-4my7-2rks-vb/wtvpl7zhvarrz6odyyod7uaw4ck3ywmj~tvpl-zhvarrz-odyyod.jpeg?dr=14582&refresh_token=wsh7902h&x-expires=1236854016&x-signature=1nsy7elv2guw3v9mvp0itpd2v3i%hz&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+   ],
+   "rejection_info": null,
+   "sor_audit_status": "1",
+   "title": "Synthetic text 35",
+   "subject": "Apparel & Accessories"
+  }
+ ],
+ "total": 2339,
+ "has_more": true,
+ "search_id": "v9h3rf7o26fezmow6bfzhlrsxjjuadcxv9h3rf7o26fezmow6bfzhlrsxjjuadcxv9h3rf7o26f=",
+ "code": 0
+}

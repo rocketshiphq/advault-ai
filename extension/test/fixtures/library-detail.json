@@ -1,0 +1,348 @@
+{
+ "_note": "Synthetic fixtures modelled on TikTok Ad Library item details responses: a video ad and an ad with a CTA, plus an image ad.",
+ "video_ad_app": {
+  "data": {
+   "ad": {
+    "id": "8522172627422688",
+    "name": "Example Brand 4",
+    "audit_status": "1",
+    "type": "2",
+    "first_shown_date": 1785283200000,
+    "last_shown_date": 1792454400000,
+    "videos": [
+     {
+      "video_url": "https://library.tiktok.com/api/v1/cdn/5686221592/video/rpkyofyyskzj7bl8lpc2192rn59occ6vrpkyofyyskzj7bl8lpc2192rn59occ6vrpkyofyyskzj7bl8lpc2192rn59occ6vrpkyofyyskzj7bl8lpc2192rn59occ6vrpkyofyyskzj7bl8lpc2192rn59occ6vrpkyofyyskzj7bl8lpc2192rn59occ6vrpkyof==/ueajlyj9-uzax-rqb7-9nyb-ovilgku4ueaj?a=190494&bt=235&btag=zt51trf3f&bti=ehalg37r8vo3&ft=.69oo31hdxftqy78c0jzgu&l=xifvben2zjtjd8q2i71y8r41m5gfg9xsxi&mime_type=g1zdg_2yn&rc=tfthq8tvy5js7iikicx6y4l8933w5dlctfthq8tvy5js7iikicx6y4l8933w5dlctfthq8tvy5js7iikicx6y4l8933w5d%ct%th&signature=r2de%ln0sxgu%wp1ydl1xprzjrf02i4zr2d%2ln0sxg%iwp1ydl%xp&vvpl=1",
+      "cover_img": "https://p16-common-sign.tiktokcdn.com/gp3-8vbss-b-wrpiswvt-ad/nlnklfa4q2fqpvlpa28xh4zx11o2aykbnlnklf~4q2f-pvlpa28-h4zx11.jpeg?dr=14582&refresh_token=5p713iz3&x-expires=1236854016&x-signature=1y3j%bcwf0v3kv63t5o3zkqjs6esy%6u&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+     }
+    ],
+    "estimated_audience": "-",
+    "spent": "",
+    "impression": 0,
+    "show_mode": 1,
+    "image_urls": [
+     "https://p16-common-sign.tiktokcdn.com/gp3-8vbss-b-wrpiswvt-ad/nlnklfa4q2fqpvlpa28xh4zx11o2aykbnlnklf~4q2f-pvlpa28-h4zx11.jpeg?dr=14582&refresh_token=5p713iz3&x-expires=1236854016&x-signature=1y3j%bcwf0v3kv63t5o3zkqjs6esy%6u&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+    ],
+    "rejection_info": null,
+    "sor_audit_status": "1",
+    "download_url": "https://www.example.com/1lhng/apps/s3dz85o?id=b39.3dn7zea1&hl=uf_ab"
+   },
+   "advertiser": {
+    "name": "Example Brand 4",
+    "adv_biz_ids": "9557068531142814166",
+    "registry_location": "United States",
+    "tt_user": {
+     "username": "examplebrand",
+     "display_name": "Example Brand 3",
+     "avatar_url": "https://p16-common-sign.tiktokcdn-us.com/22w-10mmqlq-nn2-vgd0-9e/97iu6yd8edf17gkk584xbty5pi0ouq3f~7iu6-d8edf17-kk584xbty5:i0o:q3f.jpeg?dr=9638&refresh_token=2hsim68q&x-expires=7396886102&x-signature=plkvzdyljwzrjy18bn7qsdbkvtc%k9&t=1bjnyphi&ps=85830105&shp=n8uvica0&shcp=6q28zg76&idc=v4fh0e4",
+     "follower_count": "18.3M",
+     "profile_web_link": "https://www.tiktok.com/bhunt/user/6427883958540524905?source=9g_qweiwx",
+     "account_type": "BLUEV_BA"
+    },
+    "sponsor": "Example Brand 4"
+   },
+   "targeting": {
+    "location": null,
+    "age": [
+     {
+      "region": "TR",
+      "13-17": false,
+      "18-24": true,
+      "25-34": true,
+      "35-44": true,
+      "45-54": true,
+      "55+": true
+     }
+    ],
+    "gender": [
+     {
+      "region": "TR",
+      "female": true,
+      "male": true,
+      "unknown": true
+     }
+    ],
+    "target_audience_size": "103.7M-126.7M",
+    "audience": "No",
+    "interest": "",
+    "video_interactions": "",
+    "creator_interactions": "",
+    "countries": [],
+    "cities": [],
+    "provinces": [],
+    "languages": [],
+    "device_models": [],
+    "operating_systems": [],
+    "high_spending_power": "",
+    "audience_exclude": ""
+   },
+   "display_mode": "standard"
+  },
+  "code": 0
+ },
+ "video_ad_example": {
+  "data": {
+   "ad": {
+    "id": "8312284987180554",
+    "name": "Example Brand 5",
+    "audit_status": "1",
+    "type": "2",
+    "first_shown_date": 1792454400000,
+    "last_shown_date": 1792454400000,
+    "videos": [
+     {
+      "video_url": "https://library.tiktok.com/api/v1/cdn/6522784432/video/nc72y8bmzq91pfm9c63yv0ey4n18m2pwnc72y8bmzq91pfm9c63yv0ey4n18m2pwnc72y8bmzq91pfm9c63yv0ey4n18m2pwnc72y8bmzq91pfm9c63yv0ey4n18m2pwnc72y8bmzq91pfm9c63yv0ey4n18m2pwnc72y8bmzq91pfm9c63yv0ey4n18m2pwnc72/xed2xgxx-pwib-vrkj-jqud-9nqgne4nxed2?a=190494&bt=905&btag=zt51trf3f&bti=ehalg37r8vo3&ft=.8bmyzsw976mt4a26psfpc&l=0iotuhuapfmjo79vn7npulif8cx5plro0i&mime_type=g1zdg_2yn&rc=jffolnaatfnxs5cs8c8xpgc5w7m245vdjffolnaatfnxs5cs8c8xpgc5w7m245vdjffolnaatfnxs5cs8c8xpgc5w7m245%dj%fo&signature=bmy%thh2gjxi0yy4oef1i4vh4ycgq9ghbmyxthh2gjxi0%y4&vvpl=1",
+      "cover_img": "https://p16-common-sign.tiktokcdn.com/wt-4my7-2rks-vb/e5x96dq4yfvwfuj9mrb8h7ccfa2hperh~5x96-q4yfvwf-j9mrb8.jpeg?dr=14582&refresh_token=3wbtjzbs&x-expires=1236854016&x-signature=kkzofzakkx8ac8dc8yfvjx%3sl5vk%23&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+     }
+    ],
+    "estimated_audience": "10K-100K",
+    "spent": "",
+    "impression": 0,
+    "show_mode": 1,
+    "image_urls": [
+     "https://p16-common-sign.tiktokcdn.com/wt-4my7-2rks-vb/e5x96dq4yfvwfuj9mrb8h7ccfa2hperh~5x96-q4yfvwf-j9mrb8.jpeg?dr=14582&refresh_token=3wbtjzbs&x-expires=1236854016&x-signature=kkzofzakkx8ac8dc8yfvjx%3sl5vk%23&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+    ],
+    "rejection_info": null,
+    "sor_audit_status": "1",
+    "title": "Synthetic text 34",
+    "external_url": "https://www.example.com/de/y6pqfw?cp=ie6lsbkjgh7_0e7_1qz4fgcdwyno",
+    "call_to_action": "Learn more",
+    "advertising_objective": "Traffic"
+   },
+   "advertiser": {
+    "name": "Example Brand 5",
+    "adv_biz_ids": "1476396580067061145",
+    "registry_location": "Netherlands",
+    "tt_user": {
+     "username": "examplebrand6",
+     "display_name": "Example Brand 6",
+     "avatar_url": "https://p16-common-sign.tiktokcdn-us.com/22w-10mmqlq-nn2-vgd0-9e/jmrhxor5fddyzw0ng5cvqzp80g9aoetw~mrhx-r5fddyz-0ng5cvqzp8:g9a:etw.jpeg?dr=9638&refresh_token=g3c6e193&x-expires=7396886102&x-signature=w68mo6%0f5e2c366yb1nhhv%a2cr6zv%w6&t=1bjnyphi&ps=85830105&shp=n8uvica0&shcp=6q28zg76&idc=v4fh0e4",
+     "follower_count": "9.3M",
+     "profile_web_link": "https://www.tiktok.com/bhunt/user/957807459384503061?source=9g_qweiwx",
+     "account_type": "VERIFIED_BA"
+    },
+    "sponsor": "Example Brand 7"
+   },
+   "targeting": {
+    "location": {
+     "total_region": 1,
+     "total_impressions": "10K-100K",
+     "data": [
+      {
+       "region": "DE",
+       "impressions": "39K",
+       "breakdowns": [
+        {
+         "age": "18-24",
+         "gender": "MALE",
+         "impressions": "5K"
+        },
+        {
+         "age": "18-24",
+         "gender": "FEMALE",
+         "impressions": "10K"
+        },
+        {
+         "age": "18-24",
+         "gender": "UNKNOWN",
+         "impressions": "0-1K"
+        },
+        {
+         "age": "25-34",
+         "gender": "MALE",
+         "impressions": "7K"
+        },
+        {
+         "age": "25-34",
+         "gender": "FEMALE",
+         "impressions": "11K"
+        },
+        {
+         "age": "25-34",
+         "gender": "UNKNOWN",
+         "impressions": "0-1K"
+        },
+        {
+         "age": "35-44",
+         "gender": "MALE",
+         "impressions": "3K"
+        },
+        {
+         "age": "35-44",
+         "gender": "FEMALE",
+         "impressions": "6K"
+        },
+        {
+         "age": "35-44",
+         "gender": "UNKNOWN",
+         "impressions": "0-1K"
+        }
+       ]
+      }
+     ]
+    },
+    "age": [
+     {
+      "region": "DE",
+      "13-17": false,
+      "18-24": true,
+      "25-34": true,
+      "35-44": true,
+      "45-54": false,
+      "55+": false
+     }
+    ],
+    "gender": [
+     {
+      "region": "DE",
+      "female": true,
+      "male": true,
+      "unknown": true
+     }
+    ],
+    "target_audience_size": "15.2M-18.6M",
+    "audience": "No",
+    "interest": "",
+    "video_interactions": "",
+    "creator_interactions": "",
+    "countries": [
+     "DE"
+    ],
+    "cities": [],
+    "provinces": [
+     "Berlin"
+    ],
+    "languages": [],
+    "device_models": [],
+    "operating_systems": [
+     "ALL"
+    ],
+    "high_spending_power": "No",
+    "audience_exclude": "No"
+   },
+   "display_mode": "enhanced"
+  },
+  "code": 0
+ },
+ "image_ad_example": {
+  "data": {
+   "ad": {
+    "id": "7647361754563941",
+    "name": "Example Brand 5",
+    "audit_status": "1",
+    "type": "2",
+    "first_shown_date": 1791936000000,
+    "last_shown_date": 1792454400000,
+    "videos": [],
+    "estimated_audience": "10K-100K",
+    "spent": "",
+    "impression": 0,
+    "show_mode": 2,
+    "image_urls": [
+     "https://p16-common-sign.tiktokcdn.com/wt-4my7-2rks-vb/wtvpl7zhvarrz6odyyod7uaw4ck3ywmj~tvpl-zhvarrz-odyyod.jpeg?dr=14582&refresh_token=wsh7902h&x-expires=1236854016&x-signature=1nsy7elv2guw3v9mvp0itpd2v3i%hz&t=1bjnyphi&ps=85830105&shp=c0y17hcs&shcp=frk4qgy5&idc=sg1"
+    ],
+    "rejection_info": null,
+    "sor_audit_status": "1",
+    "title": "Synthetic text 35",
+    "external_url": "https://www.example.com/de/w/i51tir-j64nmajj-c9g48?cp=be7whzyku86_y7r_r3iafu56ycgy",
+    "call_to_action": "Shop now",
+    "advertising_objective": "Traffic"
+   },
+   "advertiser": {
+    "name": "Example Brand 5",
+    "adv_biz_ids": "1476396580067061145",
+    "registry_location": "Netherlands",
+    "tt_user": {
+     "username": "examplebrand6",
+     "display_name": "Example Brand 6",
+     "avatar_url": "https://p16-common-sign.tiktokcdn-us.com/22w-10mmqlq-nn2-vgd0-9e/jmrhxor5fddyzw0ng5cvqzp80g9aoetw~mrhx-r5fddyz-0ng5cvqzp8:g9a:etw.jpeg?dr=9638&refresh_token=g3c6e193&x-expires=7396886102&x-signature=w68mo6%0f5e2c366yb1nhhv%a2cr6zv%w6&t=1bjnyphi&ps=85830105&shp=n8uvica0&shcp=6q28zg76&idc=v4fh0e4",
+     "follower_count": "9.3M",
+     "profile_web_link": "https://www.tiktok.com/bhunt/user/957807459384503061?source=9g_qweiwx",
+     "account_type": "VERIFIED_BA"
+    },
+    "sponsor": "Example Brand 7"
+   },
+   "targeting": {
+    "location": {
+     "total_region": 1,
+     "total_impressions": "10K-100K",
+     "data": [
+      {
+       "region": "DE",
+       "impressions": "85K",
+       "breakdowns": [
+        {
+         "age": "18-24",
+         "gender": "MALE",
+         "impressions": "17K"
+        },
+        {
+         "age": "18-24",
+         "gender": "FEMALE",
+         "impressions": "29K"
+        },
+        {
+         "age": "18-24",
+         "gender": "UNKNOWN",
+         "impressions": "0-1K"
+        },
+        {
+         "age": "25-34",
+         "gender": "MALE",
+         "impressions": "17K"
+        },
+        {
+         "age": "25-34",
+         "gender": "FEMALE",
+         "impressions": "23K"
+        },
+        {
+         "age": "25-34",
+         "gender": "UNKNOWN",
+         "impressions": "0-1K"
+        }
+       ]
+      }
+     ]
+    },
+    "age": [
+     {
+      "region": "DE",
+      "13-17": false,
+      "18-24": true,
+      "25-34": true,
+      "35-44": false,
+      "45-54": false,
+      "55+": false
+     }
+    ],
+    "gender": [
+     {
+      "region": "DE",
+      "female": true,
+      "male": true,
+      "unknown": true
+     }
+    ],
+    "target_audience_size": "4.3M-5.2M",
+    "audience": "No",
+    "interest": "Health & Fitness, Sports & Fitness, Exercise & Fitness, Physical Fitness, Sports",
+    "video_interactions": "",
+    "creator_interactions": "",
+    "countries": [
+     "DE"
+    ],
+    "cities": [],
+    "provinces": [],
+    "languages": [],
+    "device_models": [],
+    "operating_systems": [
+     "ALL"
+    ],
+    "high_spending_power": "No",
+    "audience_exclude": "No"
+   },
+   "display_mode": "enhanced"
+  },
+  "code": 0
+ }
+}

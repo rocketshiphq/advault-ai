@@ -1,0 +1,19 @@
+/* AdVault popup: who is signed in, and links to the library. */
+const C = globalThis.ADVAULT_CONFIG;
+const main = document.getElementById('main');
+const el = (html) => { main.innerHTML = html; };
+chrome.runtime.sendMessage({ type: 'session' }, (r) => {
+  const s = r && r.session;
+  if (!s) {
+    el(`<p class="muted">Sign in with your @${C.ALLOWED_DOMAIN} Google account on the AdVault website. The extension picks up that sign-in automatically.</p>
+        <button id="signin">Sign in to AdVault</button>`);
+    document.getElementById('signin').onclick = () => chrome.runtime.sendMessage({ type: 'signIn' }, () => window.close());
+    return;
+  }
+  el(`<p class="muted">Signed in as <strong>${s.email.replace(/[<>&]/g, '')}</strong></p>
+      <a class="btn" href="${C.WEB_BASE}/" target="_blank">Open library</a>
+      <p class="muted">Save buttons appear on ads in:</p>
+      <ul><li>Meta Ad Library</li><li>TikTok Creative Center, Ad Library and tiktok.com</li><li>Instagram posts and reels</li><li>Pinterest pins</li><li>LinkedIn Ad Library</li><li>YouTube Shorts</li></ul>
+      <button class="ghost" id="out">Sign out of the extension</button>`);
+  document.getElementById('out').onclick = () => chrome.runtime.sendMessage({ type: 'signOut' }, () => window.close());
+});

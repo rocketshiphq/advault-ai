@@ -1,0 +1,33 @@
+{
+  "organizationName": "Example Co",
+  "allowedEmailDomain": "example.com",
+  "privacyContact": "privacy@example.com",
+  "apiBaseURL": "https://advault-api.example.com",
+  "webBaseURL": "https://advault.example.com",
+  "webOrigins": [
+    "https://advault.example.com"
+  ],
+  "extensionInstallURL": "",
+  "firebase": {
+    "apiKey": "your-firebase-web-api-key",
+    "authDomain": "example-advault.firebaseapp.com",
+    "projectId": "example-advault",
+    "appId": "1:000000000000:web:0000000000000000000000"
+  },
+  "gcp": {
+    "project": "example-advault",
+    "region": "us-central1",
+    "firestoreDatabase": "advault",
+    "mediaBucket": "example-advault-media",
+    "service": "advault-backend",
+    "serviceAccount": "advault-backend@example-advault.iam.gserviceaccount.com",
+    "hostingSite": "example-advault"
+  },
+  "extension": {
+    "name": "AdVault: save ads",
+    "description": "Save ads you find online to your team's AdVault library in one click."
+  },
+  "media": {
+    "extraGcsBuckets": []
+  }
+}

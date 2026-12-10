@@ -1,0 +1,11 @@
+rules_version = '2';
+// AdVault's own media bucket (gcp.mediaBucket in the organization configuration). Only the AdVault API writes here.
+// Media is served through Firebase download-token URLs created by the API.
+// This file is deployed to this bucket only; the shared default bucket is untouched.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

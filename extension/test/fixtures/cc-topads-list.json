@@ -1,0 +1,63 @@
+{
+ "code": 0,
+ "msg": "OK",
+ "request_id": "q2c3hsg1jf3r43deldssnewlwqzizcmdq2",
+ "data": {
+  "materials": [
+   {
+    "ad_title": "Synthetic text 1",
+    "brand_name": "",
+    "cost": 1,
+    "ctr": 0.52,
+    "favorite": false,
+    "id": "8902914127476304828",
+    "industry_key": "example_industry_key_1",
+    "is_search": true,
+    "like": 922,
+    "objective_key": "campaign_objective_video_view",
+    "video_info": {
+     "vid": "a3tm0e0emm748ysp88d5y6bz2fhc0lha",
+     "duration": 40.034,
+     "cover": "https://p16-common-sign.tiktokcdn.com/og5-djxv8j39-t-yh8zouci-6edlk/d8mbbuoiltlosj2qfmjbkub6bgqjmaond8mbbu~iltl-sj2q.image?dr=18692&refresh_token=nbmzcclp&x-expires=4561369205&x-signature=lx43mf82732u59184rzemafcdv5%mr&t=e71iny48&ps=8zktqfgf&shp=xe5khi1m&shcp=mqav6s3a&idc=my2&VideoID=a3tm0e0emm748ysp88d5y6bz2fhc0lha",
+     "video_url": {
+      "1080p": "https://v16m-default.tiktokcdn.com/164csnq0exu9it6c3ua0d735qg3w44fp/b7mr9twn/video/tos/45aof5n0/grc-ugfbc1i7-rh-n6s2g0r7-gqwkp/qz2rvfmk17rpjv73q0y0h6zch8vj36a1qz2rvf/?a=0&bti=ojibdsqbr7o%fj&&bt=3814&ft=85owsikxnjp0mleys4dijfq&mime_type=g1zdg_2yn&rc=ayg9lljfox7tbpv35rqfabcdd6egrrzjayg9lljfox7tbpv35rqfabcdd6egrrzjayg9lljfox7tbpv35rqfabcdd6egrr%ja%g9&vvpl=1&l=q2c3hsg1jf3r43deldssnewlwqzizcmdq2&btag=888nlv0sl",
+      "360p": "https://v16m-default.tiktokcdn.com/2v7l5l222829c8xn6mk0rd55wk6lwbcr/b7mr9twn/video/tos/45aof5n0/grc-ugfbc1i7-rh-n6s2g0r7-gqwkp/ocm6zw3emmmqwsiclwrxf13nimi65lm1ocm6zw/?a=0&bti=ojibdsqbr7o%fj&&bt=907&ft=85owsikxnjp0mleys4dijfq&mime_type=g1zdg_2yn&rc=az7gh07qucbd2xrhojao9l49q19azllzaz7gh07qucbd2xrhojao9l49q19azllzaz7gh07qucbd2xrhojao9l49q19azl%za%7g&vvpl=1&l=q2c3hsg1jf3r43deldssnewlwqzizcmdq2&btag=888nlv0sl",
+      "480p": "https://v16m-default.tiktokcdn.com/0nb02nivsa9kxmd1yk700qrr08umao65/b7mr9twn/video/tos/45aof5n0/grc-ugfbc1i7-rh-n6s2g0r7-gqwkp/wcnxjauuugrsd1qn8r5795tknt4ozue9wcnxja/?a=0&bti=ojibdsqbr7o%fj&&bt=1368&ft=85owsikxnjp0mleys4dijfq&mime_type=g1zdg_2yn&rc=4ipxqvfh65n9d7bodjj6ztk5sr6fla8t4ipxqvfh65n9d7bodjj6ztk5sr6fla8t4ipxqvfh65n9d7bodjj6ztk5sr6fla%t4%px&vvpl=1&l=q2c3hsg1jf3r43deldssnewlwqzizcmdq2&btag=888nlv0sl",
+      "540p": "https://v16m-default.tiktokcdn.com/4u6g6trl1evaek1t7haee6g77kzbusv5/b7mr9twn/video/tos/45aof5n0/grc-ugfbc1i7-rh-n6s2g0r7-gqwkp/fjndf1s0byisjb2s9k1ongf6xem7ekeffjndf1/?a=0&bti=ojibdsqbr7o%fj&&bt=1904&ft=85owsikxnjp0mleys4dijfq&mime_type=g1zdg_2yn&rc=6hetg5cwvwl60e7elldycps9nb698ak36hetg5cwvwl60e7elldycps9nb698ak36hetg5cwvwl60e7elldycps9nb698a%36%et&vvpl=1&l=q2c3hsg1jf3r43deldssnewlwqzizcmdq2&btag=888nlv0sl",
+      "720p": "https://v16m-default.tiktokcdn.com/x3e2qkwjgg3dxqt7q97ljx7frwk75unj/b7mr9twn/video/tos/45aof5n0/grc-ugfbc1i7-rh-n6s2g0r7-gqwkp/k756kck9l77alf39302f9oal4hte4nb9k756kc/?a=0&bti=ojibdsqbr7o%fj&&bt=2302&ft=85owsikxnjp0mleys4dijfq&mime_type=g1zdg_2yn&rc=s8bw3ll4l9x2h27i0o9lme4jt7evdgyks8bw3ll4l9x2h27i0o9lme4jt7evdgyks8bw3ll4l9x2h27i0o9lme4jt7evdg%ks%bw&vvpl=1&l=q2c3hsg1jf3r43deldssnewlwqzizcmdq2&btag=888nlv0sl"
+     },
+     "width": 720,
+     "height": 1280
+    }
+   },
+   {
+    "ad_title": "Synthetic text 2",
+    "brand_name": "",
+    "cost": 0,
+    "ctr": 0.73,
+    "favorite": false,
+    "id": "9088071059605572305",
+    "industry_key": "example_industry_key_2",
+    "is_search": true,
+    "like": 6,
+    "objective_key": "campaign_objective_lead_generation",
+    "video_info": {
+     "vid": "bphsi1mlo7obty1hwgaz4zbzsmmjbzsy",
+     "duration": 17.626,
+     "cover": "https://p16-common-sign.tiktokcdn.com/cua-j2tnb-u-nzz1/3ivkc9bhktt9pq06bor3ewvf2m9hua9h3ivkc9~hktt-pq06.image?dr=18692&refresh_token=wizjturl&x-expires=3866392590&x-signature=f8nr2a9k9uzu38a%wphqa5h3z2v06%k8&t=e71iny48&ps=8zktqfgf&shp=xe5khi1m&shcp=mqav6s3a&idc=my2&VideoID=bphsi1mlo7obty1hwgaz4zbzsmmjbzsy",
+     "video_url": {
+      "720p": "https://v16m-default.tiktokcdn.com/8wptq9akug8384jcksuc734crg5r2i5t/w48lfbe3/video/tos/x0dz3/dc8-mmhna-59t-kego/z72lm5rkscl6pgcbeqlvav3o98jek08pz72lm5/?a=0&bti=ojibdsqbr7o%fj&&bt=1006&ft=85owsikxnjp0mleys4dijfq&mime_type=g1zdg_2yn&rc=noxdbgyximydqa2qj4oxfywja1e851d6noxdbgyximydqa2qj4oxfywja1e851d6noxdbgyximydqa2qj4oxfywja1e851%6n%xd&vvpl=1&l=q2c3hsg1jf3r43deldssnewlwqzizcmdq2&btag=tb9ecqu32"
+     },
+     "width": 576,
+     "height": 1024
+    }
+   }
+  ],
+  "pagination": {
+   "has_more": true,
+   "page": 1,
+   "size": 20,
+   "total_count": 75
+  }
+ }
+}

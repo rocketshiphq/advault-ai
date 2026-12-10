@@ -1,0 +1,9 @@
+{
+  "organizationName": "Example Co",
+  "allowedEmailDomain": "example.com",
+  "apiBaseURL": "https://advault-api.example.com",
+  "webBaseURL": "https://advault.example.com",
+  "webOrigins": ["https://advault.example.com", "https://advault-alias.example.com"],
+  "gcp": {"project": "example-advault", "firestoreDatabase": "advault", "mediaBucket": "example-advault-media"},
+  "media": {"extraGcsBuckets": ["example-public-media"]}
+}

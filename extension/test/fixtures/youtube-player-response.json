@@ -1,0 +1,99 @@
+{
+ "playabilityStatus": {
+  "status": "OK",
+  "playableInEmbed": true,
+  "miniplayer": {
+   "miniplayerRenderer": {
+    "playbackMode": "PLAYBACK_MODE_ALLOW"
+   }
+  },
+  "contextParams": "m32tscwi0k5="
+ },
+ "videoDetails": {
+  "videoId": "525jf60hrkk",
+  "title": "Synthetic text 75",
+  "lengthSeconds": "8",
+  "channelId": "iwa1jdl1mi7hex4drk7au0fy",
+  "isOwnerViewing": false,
+  "shortDescription": "",
+  "isCrawlable": true,
+  "thumbnail": {
+   "thumbnails": [
+    {
+     "url": "https://i.ytimg.com/vi/525jf60hrkk/ry4lgnpo9.jpg?sqp=-0vg3xdjdqbehygm8y9ucl3qwcd1oegf70vg3xdjdqbehygm8y9ucl3qwcd1oegf70vg3xdjdqbehygm8y9ucl3qwcd1oe==&rs=7it9egh9dyi24hwg08uhot2mq8ml3c5w7i",
+     "width": 168,
+     "height": 94
+    },
+    {
+     "url": "https://i.ytimg.com/vi/525jf60hrkk/ry4lgnpo9.jpg?sqp=-fz8829rx0uik393pru2z3d28fa8zkx7rfz8829rx0uik393pru2z3d28fa8zkx7rfz8829rx0uik393pru2z3d28fa8zk==&rs=or6kabrbmxh0yjs8rok_yv4rcv14nfv9or",
+     "width": 196,
+     "height": 110
+    },
+    {
+     "url": "https://i.ytimg.com/vi/525jf60hrkk/ry4lgnpo9.jpg?sqp=-uzhsfq7sce4oj6thzelt5wpnc0p7to69uzhsfq7sce4oj6thzelt5wpnc0p7to6-uzhsfq7sc-4oj6thzelt5wpnc0p7to=&rs=tmdnhg6cf5osrqut4zuo1bb1igh3pjs5_m",
+     "width": 246,
+     "height": 138
+    },
+    {
+     "url": "https://i.ytimg.com/vi/525jf60hrkk/ry4lgnpo9.jpg?sqp=-pwzw0b9k1f25lil39gfu9pqqpj70n4lapwzw0b9k1f25lil39gfu9pqqpj70n4l-pwzw0b9k1-25lil39gfu9pqqpj70n4=&rs=ma1nrnzuenyl3jzma86lrlto45fgawgnma",
+     "width": 336,
+     "height": 188
+    },
+    {
+     "url": "https://i.ytimg.com/vi/525jf60hrkk/j5n2nnlricxik.jpg?sqp=-emap78dartv4xw5u0lur20x2hhi1mlfyemap78dartv4xw5u0lur20x2hhi1m==&rs=nbtkht3qk24knkhqem4cnoib7zawwg0anb",
+     "width": 1920,
+     "height": 1080
+    }
+   ]
+  },
+  "allowRatings": true,
+  "author": "Example Brand 3",
+  "isPrivate": false,
+  "isUnpluggedCorpus": false,
+  "isLiveContent": false,
+  "isTvfilmVideo": false
+ },
+ "microformat": {
+  "playerMicroformatRenderer": {
+   "thumbnail": {
+    "thumbnails": [
+     {
+      "url": "https://i.ytimg.com/vi/525jf60hrkk/exskg1jpmb.jpg?sqp=-q0crrazpwc0va2z1hltlfzlvqe05nuhaq0crrazpwc0va2z1hltlfzlvqe05n==&rs=5nhlzqpy36e05c8shodqzi76q0o2g7cx5n",
+      "width": 405,
+      "height": 720
+     },
+     {
+      "url": "https://i.ytimg.com/vi/525jf60hrkk/exskg1jpmb.jpg?sqp=-tidsmpd5z54o7tcfe7gxmrf2pqd7uu6stidsmpd5z54o7tcfe7gxmrf2pqd7uu6st==&rs=7k1zhwekg5p2n_ht2fkbt9gg_l7frlk27k",
+      "width": 405,
+      "height": 608
+     }
+    ],
+    "isOriginalAspectRatio": true
+   },
+   "embed": {
+    "iframeUrl": "https://www.youtube.com/embed/525jf60hrkk",
+    "width": 405,
+    "height": 720
+   },
+   "title": {
+    "simpleText": "Synthetic text 75"
+   },
+   "lengthSeconds": "9",
+   "ownerProfileUrl": "http://www.youtube.com/@2mzzrktu",
+   "externalChannelId": "iwa1jdl1mi7hex4drk7au0fy",
+   "isFamilySafe": true,
+   "isUnlisted": false,
+   "hasYpcMetadata": false,
+   "viewCount": "34985",
+   "category": "Education",
+   "publishDate": "odev-3w-tkfxc:py:s9-9z:2a",
+   "ownerChannelName": "Example Brand 3",
+   "uploadDate": "odev-3w-tkfxc:py:s9-9z:2a",
+   "isShortsEligible": true,
+   "externalVideoId": "525jf60hrkk",
+   "likeCount": "1193",
+   "canonicalUrl": "https://www.youtube.com/shorts/525jf60hrkk"
+  }
+ },
+ "trackingParams": "n1wpt4bof5559_f4kknotnezhupwfj_mn1wpt4bof555"
+}
