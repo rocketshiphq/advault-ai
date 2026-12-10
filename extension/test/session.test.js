@@ -6,6 +6,44 @@ const path = require('node:path');
 const load = f => fs.readFileSync(path.join(__dirname, '../src', f), 'utf8');
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
+function deferred() {
+ let resolve;
+ const promise = new Promise(done => { resolve = done; });
+ return { promise, resolve };
+}
+
+function worker(initial, fetch) {
+ let session = initial;
+ const broadcasts = [];
+ const chrome = {
+  storage: { local: {
+   get: async () => ({ advaultSession: structuredClone(session) }),
+   set: async value => { session = structuredClone(value.advaultSession); },
+   remove: async () => { session = null; },
+   setAccessLevel: async () => {},
+  } },
+  tabs: { query: async () => [{ id: 1 }], sendMessage: async (_id, msg) => { broadcasts.push(msg); } },
+  runtime: { onMessage: { addListener() {} }, onInstalled: { addListener() {} } },
+  declarativeNetRequest: { updateSessionRules: async () => {} },
+ };
+ const context = {
+  chrome, globalThis: { ADVAULT_CONFIG: {
+   ALLOWED_DOMAIN: 'example.com', API_BASE: 'https://api.example.test', WEB_BASE: 'https://web.example.test',
+  } }, console, atob, Date, URL, fetch,
+ };
+ vm.createContext(context);
+ vm.runInContext(load('background.js').replace("import './config.js';", ''), context);
+ const token = 'x.' + Buffer.from(JSON.stringify({
+  email: 'a@example.com', email_verified: true, sub: 'u', exp: 9999999999,
+ })).toString('base64url') + '.x';
+ return { context, broadcasts, reconnect: () => context.acceptSession({ idToken: token, refreshToken: 'new-refresh' }) };
+}
+
+const oldSession = {
+ uid: 'u', email: 'a@example.com', idToken: 'old-token', refreshToken: 'old-refresh', expiresAt: 0,
+};
+const response = (status, data = {}) => ({ ok: status < 400, status, json: async () => data });
+
 function core() {
  const events = {}, sent = [], replies = [];
  let listener;
@@ -25,15 +63,62 @@ test('returning to a tab rereads the extension session',async()=>{
  h.replies.at(-1)({session:{email:'a@example.com'}});await tick();
  assert.equal(h.api.session()?.email,'a@example.com');
 });
-test('same-user website reconnection broadcasts refreshed public session',async()=>{
- const old={uid:'u',email:'a@example.com'};const broadcasts=[];
- const chrome={storage:{local:{get:async()=>({advaultSession:old}),set:async()=>{},setAccessLevel:async()=>{}}},tabs:{query:async()=>[{id:1}],sendMessage:async(id,msg)=>{broadcasts.push(msg);}},runtime:{onMessage:{addListener(){}},onInstalled:{addListener(){}}},declarativeNetRequest:{updateSessionRules:async()=>{}}};
- const context={chrome,globalThis:{ADVAULT_CONFIG:{ALLOWED_DOMAIN:'example.com'}},console,atob,Date,URL};
- vm.createContext(context);vm.runInContext(load('background.js').replace("import './config.js';",''),context);
- const token='x.'+Buffer.from(JSON.stringify({email:old.email,email_verified:true,sub:'u',exp:9999999999})).toString('base64url')+'.x';
- await context.acceptSession({idToken:token,refreshToken:'test-only'});await tick();
- assert.equal(broadcasts.length,1);assert.equal(broadcasts[0].session.email,old.email);
- assert.equal('idToken' in broadcasts[0].session,false);
+test('same-user website reconnection broadcasts refreshed public session', async () => {
+ const h = worker(oldSession);
+ await h.reconnect();
+ await tick();
+ assert.equal(h.broadcasts.length, 1);
+ assert.equal(h.broadcasts[0].session.email, oldSession.email);
+ assert.equal('idToken' in h.broadcasts[0].session, false);
+});
+
+for (const status of [200, 400]) {
+ test(`an old refresh response (${status}) preserves the reconnected extension session`, async () => {
+  const refreshing = deferred();
+  const completion = deferred();
+  const h = worker(oldSession, async url => {
+   if (!url.startsWith('https://securetoken.googleapis.com/')) return response(200);
+   refreshing.resolve();
+   return completion.promise;
+  });
+  const pending = h.context.api('/api/me');
+  await refreshing.promise;
+  await h.reconnect();
+  completion.resolve(response(status, { id_token: 'late-old-token', refresh_token: 'late-old-refresh' }));
+  await pending;
+  assert.equal((await h.context.getSession())?.refreshToken, 'new-refresh');
+ });
+}
+
+test('an outstanding refresh cannot reverse an explicit website sign-out', async () => {
+ const refreshing = deferred();
+ const completion = deferred();
+ const h = worker(oldSession, async url => {
+  if (!url.startsWith('https://securetoken.googleapis.com/')) return response(200);
+  refreshing.resolve();
+  return completion.promise;
+ });
+ const pending = h.context.api('/api/me');
+ await refreshing.promise;
+ await h.context.handle({ type: 'signOut' }, { url: 'https://web.example.test/', frameId: 0 });
+ completion.resolve(response(200, { id_token: 'late-old-token' }));
+ await pending;
+ assert.equal(await h.context.getSession(), null);
+});
+
+test('an old API rejection cannot clear the reconnected extension session', async () => {
+ const requested = deferred();
+ const completion = deferred();
+ const h = worker({ ...oldSession, expiresAt: 9999999999999 }, async () => {
+  requested.resolve();
+  return completion.promise;
+ });
+ const pending = h.context.api('/api/me');
+ await requested.promise;
+ await h.reconnect();
+ completion.resolve(response(401));
+ assert.notEqual((await pending).signedOut, true);
+ assert.equal((await h.context.getSession())?.refreshToken, 'new-refresh');
 });
 test('Pinterest Relay camelCase media reaches the content adapter',async()=>{
  const events={},posted=[];
@@ -42,4 +127,16 @@ test('Pinterest Relay camelCase media reaches the content adapter',async()=>{
  vm.runInNewContext(load('page/hook.js'),{window,location:{hostname:'in.pinterest.com',origin:'https://in.pinterest.com',href:'https://in.pinterest.com/'},XMLHttpRequest:XHR,URL});
  events.message({source:window,data:{__advault:'ready'}});await window.fetch('/resource/PinResource/get/');await tick();await tick();
  assert.equal(posted.length,1);
+});
+test('browser media fallback never sends cookies and a failed fetch leaves the ad saved',async()=>{
+ const session={uid:'u',email:'a@example.com',idToken:'x',expiresAt:Date.now()+3600e3};const fetches=[];
+ const chrome={storage:{local:{get:async()=>({advaultSession:session}),set:async()=>{},setAccessLevel:async()=>{}}},tabs:{query:async()=>[],sendMessage:async()=>{}},runtime:{onMessage:{addListener(){}},onInstalled:{addListener(){}}},declarativeNetRequest:{updateSessionRules:async()=>{}}};
+ const fetchStub=async(url,opts={})=>{fetches.push({url:String(url),credentials:opts.credentials});if(String(url).includes('fbcdn.net'))return{ok:false,status:403,headers:{get:()=>null}};throw new Error('unexpected '+url);};
+ const context={chrome,fetch:fetchStub,globalThis:{ADVAULT_CONFIG:{ALLOWED_DOMAIN:'example.com',API_BASE:'https://api.test'}},console,atob,Date,URL};
+ vm.createContext(context);vm.runInContext(load('background.js').replace("import './config.js';",''),context);
+ const notes=await context.uploadFailed('k',[{id:'m1',sources:['https://scontent.fbcdn.net/v.mp4']}],'https://www.facebook.com/');
+ const media=fetches.filter(f=>f.url.includes('fbcdn.net'));
+ assert.equal(media.length,1);assert.equal(media[0].credentials,'omit');
+ assert.equal(JSON.stringify(notes),'["m1"]');
+ assert.equal(/credentials:\s*'include'/.test(load('background.js')),false);
 });

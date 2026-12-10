@@ -51,16 +51,18 @@ function toast(msg) {
   setTimeout(() => t.remove(), 2600);
 }
 
-async function api(path, { method = 'GET', body, auth: needAuth = true } = {}) {
+
+async function api(path, { method = 'GET', body, auth: needAuth = true, cache } = {}) {
   const headers = {};
-  const requestUser = auth.currentUser;
-  if (needAuth) headers.Authorization = `Bearer ${await requestUser.getIdToken()}`;
+  const credential = needAuth ? await auth.currentUser?.getIdTokenResult() : null;
+  if (needAuth && !credential) throw new Error('Sign in required.');
+  if (credential) headers.Authorization = `Bearer ${credential.token}`;
   const multipart = body instanceof FormData;
   if (body !== undefined && !multipart) headers['Content-Type'] = 'application/json';
-  const r = await fetch(appPath(path), { method, headers, body: multipart ? body : JSON.stringify(body) });
+  const r = await fetch(appPath(path), { method, headers, cache, body: multipart ? body : JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) {
-    throw new Error(d.error || `Error ${r.status}`);
+    throw Object.assign(new Error(d.error || `Error ${r.status}`), { status: r.status });
   }
   return d;
 }
@@ -138,7 +140,9 @@ async function boot() {
       return renderSharedAd(initial.ad);
     }
   }
+  let authChange = 0;
   onIdTokenChanged(auth, async (user) => {
+    const change = ++authChange;
     if (!user) {
       let notifyExtension = true;
       if (notifyExtension) postToExtension({ type:'signout' });

@@ -145,8 +145,8 @@ def attach_upload(key: str, mid: str, source: BinaryIO, declared_type: str, user
                 raise ValueError("Empty upload")
             file.seek(0)
             ctype = media.sniff_type(file.read(32), declared_type)
-        if not (ctype.startswith("video/") or ctype.startswith("image/")):
-            raise ValueError("Upload is not an image or video")
+        if not media.matches_kind(item["kind"], ctype):
+            raise ValueError(f"Upload does not match the {item['kind']} slot")
         hosted = media.upload_file(bucket(), path, media.object_name(key, mid, ctype), ctype, cache="private, max-age=0")
     new = {k: v for k, v in item.items() if k not in ("error", "pendingSources")}
     new.update(hosted, status="hosted", source="browser-upload", uploadedBy=user["email"])

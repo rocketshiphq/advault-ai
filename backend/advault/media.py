@@ -112,6 +112,10 @@ def sniff_type(head: bytes, declared: str) -> str:
     return declared
 
 
+def matches_kind(kind: str, content_type: str) -> bool:
+    return content_type.startswith("video/" if kind == "video" else "image/")
+
+
 @contextmanager
 def stream_response(url, *, referer=None, timeout=TIMEOUT, allow_url=None):
     headers = {"User-Agent": UA, "Accept": "*/*", "Accept-Encoding": "identity"}
@@ -197,6 +201,8 @@ def rehost_item(gcs_bucket, key: str, item: dict, extra_hosts=(), referer=None) 
             path = os.path.join(tmp, "media")
             try:
                 ctype = download(src, path, extra_hosts, referer)
+                if not matches_kind(item["kind"], ctype):
+                    raise MediaError(f"Received {ctype} for a {item['kind']} slot")
             except (MediaError, requests.RequestException) as e:
                 errors.append(f"{urlsplit(src).hostname}: {e}")
                 continue

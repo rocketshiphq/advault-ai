@@ -42,6 +42,52 @@ def test_sniff_avif_is_image_not_mp4():
     assert media.sniff_type(b"\x00\x00\x00\x1cftypisom" + b"\0" * 20, "") == "video/mp4"
 
 
+def test_rehost_skips_a_thumbnail_served_in_place_of_a_video(monkeypatch):
+    primary = "https://video.fbcdn.net/preferred.mp4"
+    fallback = "https://video.fbcdn.net/alternate.mp4"
+    item = {"id": "v0", "kind": "video", "sources": [primary, fallback]}
+    download = mock.Mock(side_effect=["image/jpeg", "video/mp4"])
+    upload = mock.Mock(return_value={"contentType": "video/mp4"})
+    monkeypatch.setattr(media, "download", download)
+    monkeypatch.setattr(media, "upload_file", upload)
+
+    result = media.rehost_item(mock.Mock(), "meta_example", item)
+
+    assert [call.args[0] for call in download.call_args_list] == [primary, fallback]
+    upload.assert_called_once()
+    assert upload.call_args.args[3] == "video/mp4"
+    assert result["status"] == "hosted"
+    assert result["source"] == fallback
+
+
+@pytest.mark.parametrize("mid,kind,data,declared_type", [
+    ("v0", "video", b"\x89PNG\r\n\x1a\nthumb", "video/mp4"),
+    ("i0", "image", b"\x00\x00\x00\x1cftypisom", "image/png"),
+])
+def test_browser_upload_does_not_host_media_in_the_wrong_slot(monkeypatch, mid, kind, data, declared_type):
+    import main
+    from advault import auth, service, store, transcribe
+
+    user = {"uid": "editor", "email": "editor@example.org"}
+    monkeypatch.setattr(auth, "check_token", lambda token: user)
+    monkeypatch.setattr(store, "get_ad", lambda key: {"media": [{"id": mid, "kind": kind, "status": "failed"}]})
+    monkeypatch.setattr(service, "bucket", mock.Mock())
+    monkeypatch.setattr(transcribe, "enqueue", mock.Mock())
+    upload = mock.Mock(return_value={"url": "https://cdn.example/asset"})
+    replace = mock.Mock(return_value={"media": [], "transcript": {"status": "done"}})
+    monkeypatch.setattr(media, "upload_file", upload)
+    monkeypatch.setattr(store, "set_media_item", replace)
+
+    response = main.app.test_client().post(
+        f"/api/ads/meta_example/media/{mid}", data=data,
+        headers={"Authorization": "Bearer stub", "Content-Type": declared_type},
+    )
+
+    assert response.status_code == 400
+    upload.assert_not_called()
+    replace.assert_not_called()
+
+
 def test_redirect_closes_without_reading_and_download_streams_bounded_file(monkeypatch, tmp_path):
     class MediaBody:
         def __init__(self, chunks):

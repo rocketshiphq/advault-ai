@@ -3,7 +3,7 @@
   "name": "AdVault: save ads",
   "short_name": "AdVault",
   "description": "Save ads you find online to your team's AdVault library in one click.",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon-16.png",
