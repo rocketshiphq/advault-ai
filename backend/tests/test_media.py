@@ -1,4 +1,8 @@
 from unittest import mock
+import subprocess
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 import requests
@@ -7,6 +11,10 @@ from advault import media
 
 
 def test_host_allowlist():
+    with mock.patch.object(media, "ALLOWED_GCS_PREFIXES", ("/example-public-media/",)):
+        with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("157.240.1.1", 443))]):
+            assert media.host_allowed("https://storage.googleapis.com/example-public-media/a.mp4")
+            assert not media.host_allowed("https://storage.googleapis.com/other-bucket/a.mp4")
     with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("157.240.1.1", 443))]):
         assert media.host_allowed("https://video.fbcn7-2.fna.fbcdn.net/o1/v/x.mp4?oe=1")
         assert media.host_allowed("https://p16-sign.tiktokcdn-us.com/a.jpeg")
@@ -16,13 +24,119 @@ def test_host_allowlist():
         assert not media.host_allowed("https://fbcdn.net.evil.com/x.mp4")
         assert not media.host_allowed("https://user:pw@video.fbcdn.net/x")
         assert not media.host_allowed("https://video.fbcdn.net:8443/x")
-    assert media.host_allowed("https://storage.googleapis.com/example-public-media/a.mp4")
-    assert not media.host_allowed("https://storage.googleapis.com/other-bucket/a.mp4")
 
 
 def test_private_ip_rejected():
     with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("10.0.0.5", 443))]):
         assert not media.host_allowed("https://scontent.fbcdn.net/a.jpg")
+
+
+def test_gcs_host_is_dns_checked_and_rejects_mixed_public_private_answers():
+    url = "https://storage.googleapis.com/example-public-media/a.mp4"
+    with mock.patch.object(media, "ALLOWED_GCS_PREFIXES", ("/example-public-media/",)):
+        with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("127.0.0.1", 443))]):
+            assert not media.host_allowed(url)
+        with mock.patch("socket.getaddrinfo", return_value=[
+            (None, None, None, None, ("142.250.72.14", 443)),
+            (None, None, None, None, ("169.254.169.254", 443)),
+        ]):
+            assert not media.host_allowed(url)
+
+
+def test_firebase_media_url_is_limited_to_own_bucket_and_public_dns():
+    own = f"https://firebasestorage.googleapis.com/v0/b/{media.BUCKET}/o/ads%2Fclip.mp4?alt=media"
+    other = "https://firebasestorage.googleapis.com/v0/b/other-bucket/o/clip.mp4?alt=media"
+    with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("142.250.72.14", 443))]):
+        assert media.host_allowed(own)
+        assert not media.host_allowed(other)
+    with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("10.0.0.9", 443))]):
+        assert not media.host_allowed(own)
+
+
+def test_pinned_adapter_connects_to_resolved_ip_with_original_tls_name(monkeypatch):
+    calls = {}
+
+    class Pool:
+        def __init__(self, host, **kwargs):
+            calls["host"] = host
+            calls["kwargs"] = kwargs
+
+        def urlopen(self, *args, **kwargs):
+            calls["request"] = (args, kwargs)
+            raise RuntimeError("stop after checking pinned request")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(media, "_public_addresses", lambda host: ["157.240.1.1"])
+    monkeypatch.setattr(media, "HTTPSConnectionPool", Pool)
+    request = requests.Request("GET", "https://video.fbcdn.net/a.mp4").prepare()
+    with pytest.raises(RuntimeError, match="stop after"):
+        media._PinnedHTTPSAdapter().send(request, stream=True, timeout=(10, 60), verify=True)
+    assert calls["host"] == "157.240.1.1"
+    assert calls["kwargs"]["server_hostname"] == "video.fbcdn.net"
+    assert calls["kwargs"]["assert_hostname"] == "video.fbcdn.net"
+    assert calls["request"][0] == ("GET", "/a.mp4")
+    assert calls["request"][1]["headers"]["Host"] == "video.fbcdn.net"
+
+
+def test_pinned_https_preserves_tls_host_streaming_and_timeout(tmp_path, monkeypatch):
+    cert = tmp_path / "cert.pem"
+    key = tmp_path / "key.pem"
+    subprocess.run([
+        "openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+        "-keyout", str(key), "-out", str(cert), "-subj", "/CN=video.fbcdn.net",
+        "-addext", "subjectAltName=DNS:video.fbcdn.net",
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    observed = {}
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def do_GET(self):
+            observed["host"] = self.headers.get("Host")
+            if self.path == "/slow":
+                time.sleep(0.2)
+            body = b"streamed-media"
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *_args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    context = __import__("ssl").SSLContext(__import__("ssl").PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(cert, key)
+    sni = []
+    context.set_servername_callback(lambda _sock, name, _ctx: sni.append(name))
+    server.socket = context.wrap_socket(server.socket, server_side=True)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    import urllib3.connection
+
+    connect = urllib3.connection.connection.create_connection
+
+    def connect_to_test_server(address, *args, **kwargs):
+        return connect(("127.0.0.1", server.server_port), *args, **kwargs)
+
+    monkeypatch.setattr(media, "_public_addresses", lambda _host: ["203.0.113.8"])
+    monkeypatch.setattr(urllib3.connection.connection, "create_connection", connect_to_test_server)
+    session = media._MediaSession()
+    try:
+        with session.get("https://video.fbcdn.net/asset", stream=True, timeout=(1, 1), verify=str(cert)) as response:
+            assert response.iter_content(4).__next__() == b"stre"
+            assert b"".join(response.iter_content(4)) == b"amed-media"
+        assert observed["host"] == "video.fbcdn.net"
+        assert sni == ["video.fbcdn.net"]
+        with pytest.raises(requests.exceptions.ReadTimeout):
+            session.get("https://video.fbcdn.net/slow", stream=True, timeout=(1, 0.05), verify=str(cert))
+    finally:
+        session.close()
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=1)
 
 
 def test_sniff():
@@ -123,7 +237,7 @@ def test_redirect_closes_without_reading_and_download_streams_bounded_file(monke
             response.raw = picture
         return response
 
-    monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", adapter_send)
+    monkeypatch.setattr(media._PinnedHTTPSAdapter, "send", adapter_send)
     monkeypatch.setattr(media, "host_allowed", lambda url, hosts: url in {start, final})
     path = tmp_path / "picture"
     assert media.download(start, path) == "image/jpeg"

@@ -60,9 +60,12 @@ def test_media_merge_matches_by_source_not_position():
 
 
 def test_ssrf_path_tricks_and_non_global_ips():
-    assert not media.host_allowed("https://storage.googleapis.com/example-public-media/../other-bucket/x")
-    assert not media.host_allowed("https://storage.googleapis.com/example-public-media/%2e%2e/other-bucket/x")
-    assert media.host_allowed("https://storage.googleapis.com/example-public-media/a/b.mp4")
+    with mock.patch.object(media, "ALLOWED_GCS_PREFIXES", ("/example-public-media/",)), mock.patch(
+        "socket.getaddrinfo", return_value=[(None, None, None, None, ("142.250.72.14", 443))]
+    ):
+        assert not media.host_allowed("https://storage.googleapis.com/example-public-media/../other-bucket/x")
+        assert not media.host_allowed("https://storage.googleapis.com/example-public-media/%2e%2e/other-bucket/x")
+        assert media.host_allowed("https://storage.googleapis.com/example-public-media/a/b.mp4")
     with mock.patch("socket.getaddrinfo", return_value=[(None, None, None, None, ("100.64.1.2", 443))]):
         assert not media.host_allowed("https://scontent.xx.fbcdn.net/a.jpg")
     assert not media.host_allowed("https://foo.googleusercontent.com/a.jpg")

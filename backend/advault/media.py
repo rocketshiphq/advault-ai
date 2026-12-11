@@ -18,6 +18,12 @@ from urllib.parse import quote, unquote, urlsplit
 import posixpath
 
 import requests
+from urllib3 import HTTPSConnectionPool
+from requests.adapters import TimeoutSauce
+from urllib3.exceptions import (
+    ConnectTimeoutError, HTTPError as Urllib3HTTPError, MaxRetryError,
+    NewConnectionError, ReadTimeoutError, SSLError as Urllib3SSLError,
+)
 from google.api_core.exceptions import PreconditionFailed
 
 from .organization import setting, setting_list
@@ -58,10 +64,90 @@ class MediaTooLarge(MediaError):
 
 
 class _MediaSession(requests.Session):
+    def __init__(self):
+        super().__init__()
+        # Media hosts are contacted directly so environment proxies cannot bypass
+        # the address validation performed by the pinned adapter.
+        self.trust_env = False
+        self.mount("https://", _PinnedHTTPSAdapter())
+
     def get_redirect_target(self, response):
         # Requests otherwise reads the entire redirect body to prepare Response.next,
         # even with stream=True and allow_redirects=False. The caller handles redirects.
         return None
+
+
+def _public_addresses(host: str) -> list[str]:
+    try:
+        addresses = sorted({
+            str(ipaddress.ip_address(info[4][0]))
+            for info in socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+        })
+    except (socket.gaierror, ValueError):
+        return []
+    return addresses if addresses and all(ipaddress.ip_address(ip).is_global for ip in addresses) else []
+
+
+class _PinnedHTTPSAdapter(requests.adapters.HTTPAdapter):
+    """Connect to a validated IP while retaining the URL hostname for SNI/cert checks."""
+
+    def send(self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None):
+        parsed = urlsplit(request.url)
+        host = parsed.hostname
+        addresses = _public_addresses(host or "")
+        if not addresses:
+            raise requests.exceptions.ConnectionError("Host does not resolve exclusively to public addresses")
+        if not verify:
+            raise requests.exceptions.SSLError("TLS verification cannot be disabled")
+        if cert is not None:
+            raise requests.exceptions.SSLError("Client certificates are not supported")
+        request_timeout = (timeout if isinstance(timeout, TimeoutSauce) else
+                           TimeoutSauce(connect=timeout[0], read=timeout[1]) if isinstance(timeout, tuple) else
+                           TimeoutSauce(connect=timeout, read=timeout))
+        pool = HTTPSConnectionPool(
+            addresses[0], port=443, server_hostname=host, assert_hostname=host,
+            cert_reqs="CERT_REQUIRED", ca_certs=verify if isinstance(verify, str) else requests.certs.where(),
+            timeout=request_timeout,
+        )
+        try:
+            headers = dict(request.headers)
+            headers["Host"] = host
+            raw = pool.urlopen(
+                request.method, request.path_url, body=request.body,
+                headers=headers, retries=False, redirect=False,
+                preload_content=False, decode_content=False, timeout=request_timeout,
+            )
+            response = self.build_response(request, raw)
+        except requests.exceptions.RequestException:
+            pool.close()
+            raise
+        except Urllib3SSLError as error:
+            pool.close()
+            raise requests.exceptions.SSLError(error, request=request) from error
+        except ReadTimeoutError as error:
+            pool.close()
+            raise requests.exceptions.ReadTimeout(error, request=request) from error
+        except MaxRetryError as error:
+            pool.close()
+            if isinstance(error.reason, ConnectTimeoutError) and not isinstance(error.reason, NewConnectionError):
+                raise requests.exceptions.ConnectTimeout(error, request=request) from error
+            raise requests.exceptions.ConnectionError(error, request=request) from error
+        except Urllib3HTTPError as error:
+            pool.close()
+            raise requests.exceptions.ConnectionError(error, request=request) from error
+        except OSError as error:
+            pool.close()
+            raise requests.exceptions.ConnectionError(error, request=request) from error
+        close = response.close
+
+        def close_pinned_response():
+            try:
+                close()
+            finally:
+                pool.close()
+
+        response.close = close_pinned_response
+        return response
 
 
 def host_allowed(url: str, extra: tuple[str, ...] = ()) -> bool:
@@ -77,18 +163,17 @@ def host_allowed(url: str, extra: tuple[str, ...] = ()) -> bool:
         return False
     # Only the configured public buckets (ADVAULT_EXTRA_GCS_BUCKETS), never storage.googleapis.com at large.
     if h == "storage.googleapis.com":
-        return posixpath.normpath(path).startswith(ALLOWED_GCS_PREFIXES)
-    allowed = ALLOWED_SUFFIXES + _extra + tuple(extra)
-    if not any(h == s or h.endswith("." + s) for s in allowed):
-        return False
-    try:  # refuse hosts that resolve to private ranges (DNS rebinding guard)
-        for info in socket.getaddrinfo(h, 443, proto=socket.IPPROTO_TCP):
-            ip = ipaddress.ip_address(info[4][0])
-            if not ip.is_global:
-                return False
-    except socket.gaierror:
-        return False
-    return True
+        if not posixpath.normpath(path).startswith(ALLOWED_GCS_PREFIXES):
+            return False
+    elif h == "firebasestorage.googleapis.com":
+        if not path.startswith(f"/v0/b/{BUCKET}/o/"):
+            return False
+    else:
+        allowed = ALLOWED_SUFFIXES + _extra + tuple(extra)
+        if not any(h == s or h.endswith("." + s) for s in allowed):
+            return False
+    # Validate GCS too; the adapter repeats this check and pins the actual socket.
+    return bool(_public_addresses(h))
 
 
 def sniff_type(head: bytes, declared: str) -> str:

@@ -42,7 +42,9 @@ def transcribe_url(url: str) -> dict:
     with media.TRANSFER_SLOTS, tempfile.TemporaryDirectory() as td:
         src = os.path.join(td, "in")
         try:
-            with media.stream_response(url, timeout=(10, 120)) as response, open(src, "wb") as file:
+            with media.stream_response(
+                url, timeout=(10, 120), allow_url=media.host_allowed
+            ) as response, open(src, "wb") as file:
                 media.copy_stream(response.iter_content(media.CHUNK_BYTES), file, MAX_INPUT_BYTES)
         except media.MediaTooLarge:
             return {"status": "too_large", "text": "", "segments": []}
