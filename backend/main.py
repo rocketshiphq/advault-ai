@@ -230,7 +230,26 @@ def ad_transcribe(key):
 @app.get("/api/tree")
 @require_user
 def tree():
-    return jsonify(nodes=store.list_nodes())
+    view = request.args.get("view")
+    if view == "counts":
+        return _tree_counts_response()
+    if view is not None:
+        return bad("Invalid tree view")
+    defer_counts = request.args.get("deferCounts") == "1"
+    return jsonify(nodes=store.list_nodes(defer_counts=defer_counts))
+
+
+def _tree_counts_response():
+    ids = request.args.getlist("id")
+    if len(ids) > 100 or any(not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", node_id) for node_id in ids):
+        return bad("Invalid board list")
+    return jsonify(counts=store.board_counts(ids))
+
+
+@app.get("/api/tree/counts")
+@require_user
+def tree_counts():
+    return _tree_counts_response()
 
 
 @app.post("/api/nodes")

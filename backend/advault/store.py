@@ -377,7 +377,7 @@ def search(user, p: dict) -> dict:
             "nextOffset": off + lim if off + lim < len(items) else None, "facets": facets}
 
 
-def board_counts() -> dict[str, int]:
+def board_counts(node_ids: list[str] | None = None) -> dict[str, int]:
     cache.refresh()
     counts: dict[str, int] = {}
     for d in cache.values():
@@ -385,21 +385,35 @@ def board_counts() -> dict[str, int]:
             continue
         for b in d.get("boardIds") or []:
             counts[b] = counts.get(b, 0) + 1
+    if node_ids is not None:
+        requested = list(dict.fromkeys(node_ids))
+        if not requested:
+            return {}
+        refs = [db().collection("nodes").document(node_id) for node_id in requested]
+        active = {}
+        for snap in db().get_all(refs):
+            node = snap.to_dict() if snap.exists else None
+            if node and not node.get("deleted") and node.get("type") == "board":
+                active[snap.id] = counts.get(snap.id, 0)
+        return active
     return counts
 
 
 # ------------------------------------------------------------------ tree
 
-def list_nodes() -> list[dict]:
-    counts = board_counts()
+def list_nodes(*, defer_counts: bool = False) -> list[dict]:
+    # The first library load refreshes thousands of ads. The tree is independent
+    # of that data, so its initial render can skip counts and fill them separately.
+    counts = None if defer_counts else board_counts()
     out = []
     for snap in db().collection("nodes").stream():
         d = snap.to_dict()
         if d.get("deleted"):
             continue
+        count = counts.get(snap.id, 0) if counts is not None else None
         out.append({"id": snap.id, "type": d["type"], "name": d["name"], "parentId": d.get("parentId"),
                     "order": d.get("order", 0), "createdBy": (d.get("createdBy") or {}).get("email", ""),
-                    "createdAt": iso(d.get("createdAt")), "count": counts.get(snap.id, 0) if d["type"] == "board" else None,
+                    "createdAt": iso(d.get("createdAt")), "count": count if d["type"] == "board" else None,
                     "share": {"enabled": bool((d.get("share") or {}).get("enabled")), "token": (d.get("share") or {}).get("token")} if d["type"] == "board" else None})
     out.sort(key=lambda n: (n["order"], n["name"].lower()))
     return out

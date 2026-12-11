@@ -99,7 +99,7 @@ function slides(ad) {
 const S = {
   user: null, nodes: [], tab: 'team', board: null, q: '',
   f: { brand: [], format: [], platform: [], status: '', savedBy: [], from: '', to: '' },
-  items: [], total: 0, next: 0, facets: {}, loading: false, reqId: 0,
+  items: [], total: 0, next: 0, facets: {}, loading: false, reqId: 0, treeRequest: 0, treeCountsRequest: 0,
   open: new Set(JSON.parse(localStorage.getItem('advault.open') || '[]')),
   treeQ: '',
 };
@@ -270,9 +270,10 @@ async function startApp() {
   new IntersectionObserver((es) => { if (es[0].isIntersecting) loadMore(); }, { root: $('#scroller'), rootMargin: '600px' }).observe($('#sentinel'));
   renderTabs();
   const initialDetailRequest = detailRequest;
-  reload();
-  await loadTree();
-  if (r.ad && initialDetailRequest === detailRequest && route().ad === r.ad) openDetail(r.ad, true);
+  const firstPageLoad = reload();
+  await loadInitialTree(firstPageLoad, () => {
+    if (r.ad && initialDetailRequest === detailRequest && route().ad === r.ad) openDetail(r.ad, true);
+  });
 }
 
 function setBoardDrawer(open) {
@@ -294,10 +295,43 @@ function renderTabs() {
 }
 
 // ------------------------------------------------------------------ tree
-async function loadTree() {
-  try { S.nodes = (await api('/api/tree')).nodes; } catch (e) { toast(e.message); }
+async function loadTree({ deferCounts = false } = {}) {
+  const request = ++S.treeRequest;
+  S.treeCountsRequest += 1;
+  try {
+    const result = await api(`/api/tree${deferCounts ? '?deferCounts=1' : ''}`);
+    if (request !== S.treeRequest) return;
+    S.nodes = result.nodes;
+  } catch (e) {
+    if (request === S.treeRequest) toast(e.message);
+  }
   renderTree();
   renderHeading();
+}
+
+async function loadFreshTreeCounts() {
+  const request = ++S.treeCountsRequest;
+  const tree = S.nodes;
+  const ids = tree.filter((node) => node.type === 'board').map((node) => node.id);
+  if (!ids.length) return;
+  try {
+    const counts = {};
+    for (let offset = 0; offset < ids.length; offset += 100) {
+      const batch = ids.slice(offset, offset + 100);
+      const query = batch.map((id) => `id=${encodeURIComponent(id)}`).join('&');
+      Object.assign(counts, (await api(`/api/tree?view=counts&${query}`)).counts);
+      if (request !== S.treeCountsRequest || tree !== S.nodes) return;
+    }
+    S.nodes = tree.map((node) => node.type === 'board' ? { ...node, count: counts[node.id] || 0 } : node);
+    renderTree();
+  } catch (e) { toast(e.message); }
+}
+
+async function loadInitialTree(firstPageLoad, onTreeReady = () => {}) {
+  await loadTree({ deferCounts: true });
+  onTreeReady();
+  await firstPageLoad;
+  loadFreshTreeCounts();
 }
 
 function children(pid) { return S.nodes.filter((n) => (n.parentId || null) === pid).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)); }
@@ -321,7 +355,7 @@ function renderTree() {
       const row = h(`<div class="node ${S.board === n.id ? 'sel' : ''}" draggable="true" data-id="${n.id}" style="padding-left:${8 + depth * 16}px">
         <span class="tw">${n.type === 'folder' ? `<span class="tree-folder ${open ? 'expanded' : ''}">${ICON.chevron}${ICON.folder}</span>` : ICON.board}</span>
         <span class="nm" title="${esc(n.name)}">${esc(n.name)}</span>
-        ${n.type === 'board' ? `<span class="ct">${n.count || 0}</span>` : ''}
+        ${n.type === 'board' ? `<span class="ct">${n.count == null ? '…' : n.count}</span>` : ''}
         <span class="acts">${n.type === 'folder' ? `<button title="New board in folder" data-a="add">+</button>` : ''}<button title="More" data-a="more">⋮</button></span>
       </div>`);
       row.addEventListener('click', (e) => {
@@ -767,6 +801,7 @@ function renderBoardChips(el, ad) {
       await api(`/api/ads/${ad.key}`, { method: 'PATCH', body: { removeBoards: [b] } });
       const n = await refreshItem(ad.key);
       if (panel?.contains(el) && document.body.contains(panel) && n) renderDetail(n, false);
+      S.treeCountsRequest += 1;
       loadTreeCounts();
     };
     el.appendChild(chip);
@@ -775,7 +810,7 @@ function renderBoardChips(el, ad) {
   add.onclick = (e) => { e.stopPropagation(); boardPicker(add, ad); };
   el.appendChild(add);
 }
-const loadTreeCounts = debounce(loadTree, 400);
+const loadTreeCounts = debounce(loadFreshTreeCounts, 400);
 
 /** Board picker with search, keyboard navigation and create-new. */
 function boardPicker(anchor, ad) {
@@ -803,6 +838,7 @@ function boardPicker(anchor, ad) {
     closePops();
     const n = await refreshItem(ad.key);
     if (n) Object.assign(ad, n);
+    S.treeCountsRequest += 1;
     loadTreeCounts();
     if (panel?.contains(anchor) && document.body.contains(panel) && n) renderDetail(n, false);
   };
