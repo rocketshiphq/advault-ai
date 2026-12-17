@@ -58,11 +58,16 @@ def save(platform: str, payload: dict, board_ids: list[str], user: dict, referer
 
 
 def save_record(rec: dict, raw, board_ids: list[str], user: dict, referer: str | None = None,
-                extra_hosts: tuple[str, ...] = (), saved_at=None, favorited_by: list[str] | None = None) -> dict:
+                extra_hosts: tuple[str, ...] = (), saved_at=None, favorited_by: list[str] | None = None,
+                *, auto_transcribe: bool = True, preserve_existing: bool = False) -> dict:
     key = rec["key"]
     existing = store.get_ad(key)
 
-    raw_path = f"ads/{key}/raw.json"
+    if preserve_existing and existing and not existing.get("deleted"):
+        doc, created = store.save_ad(existing, user, board_ids, None, preserve_existing=True)
+        return {"key": key, "created": created, "ad": store.public_ad(doc, user), "failed": []}
+
+    raw_path = f"ads/{key}/discover.json" if preserve_existing else f"ads/{key}/raw.json"
     bucket().blob(raw_path).upload_from_string(json.dumps(raw), content_type="application/json")
 
     # Reuse files already hosted for the same source (matched by URL path, not position).
@@ -75,8 +80,9 @@ def save_record(rec: dict, raw, board_ids: list[str], user: dict, referer: str |
     rec["rehostSeconds"] = round(time.time() - t0, 2)
     derive(rec)
     has_video = any(m["kind"] == "video" and m.get("status") == "hosted" for m in rec["media"])
-    doc, created = store.save_ad(rec, user, board_ids, raw_path, saved_at=saved_at, favorited_by=favorited_by)
-    if has_video and (doc.get("transcript") or {}).get("status") not in ("done", "no_speech", "no_audio", "running"):
+    doc, created = store.save_ad(rec, user, board_ids, raw_path, saved_at=saved_at, favorited_by=favorited_by,
+                                 preserve_existing=preserve_existing)
+    if auto_transcribe and has_video and (doc.get("transcript") or {}).get("status") not in ("done", "no_speech", "no_audio", "running"):
         doc = store.update_ad(key, {"transcript": {"status": "pending", "queuedAt": time.time()}})
         transcribe.enqueue(key)
     return {"key": key, "created": created, "ad": store.public_ad(doc, user),

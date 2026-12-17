@@ -13,6 +13,7 @@
   let treePromise = null;
   let session = null;
   let sessionVersion = 0;
+  let statusVersion = 0;
 
   function send(type, data) {
     return new Promise((resolve) => {
@@ -43,12 +44,21 @@
   }
   async function flushStatus() {
     statusTimer = null;
+    const version = statusVersion;
     const keys = [...pending];
     pending.clear();
-    if (!keys.length) return;
-    const res = await send('status', { keys });
-    if (res.error) { if (res.signedOut) setSession(null); return; }
-    for (const k of keys) setStatus(k, (res.status || {})[k] || null);
+    // The status API accepts at most 300 keys and returns only saved ads.
+    for (let i = 0; i < keys.length; i += 300) {
+      const chunk = keys.slice(i, i + 300);
+      const res = await send('status', { keys: chunk });
+      if (version !== statusVersion) return;
+      if (res.error) {
+        if (res.signedOut) { setSession(null); return; }
+        // Failed chunks stay unknown and may be retried on a later registration or session change.
+        continue;
+      }
+      for (const k of chunk) setStatus(k, (res.status || {})[k] || null);
+    }
   }
   function setStatus(key, st) {
     status.set(key, st);
@@ -65,6 +75,9 @@
   }
 
   function setSession(s) {
+    statusVersion++;
+    status.clear();
+    tree = null;
     session = s;
     for (const set of bars.values()) for (const b of set) b.update();
   }
@@ -75,9 +88,7 @@
     if (msg.type === 'session') {
       sessionVersion++;
       setSession(msg.session);
-      status.clear();
-      for (const k of bars.keys()) queueStatus(k);
-      tree = null;
+      if (session) for (const k of bars.keys()) queueStatus(k);
     }
   });
 
@@ -87,10 +98,9 @@
     if (version !== sessionVersion || r.error) return;
     const next = r.session || null;
     const changed = JSON.stringify(next) !== JSON.stringify(session);
-    setSession(next);
     if (changed) {
-      status.clear(); tree = null;
-      for (const k of bars.keys()) queueStatus(k);
+      setSession(next);
+      if (session) for (const k of bars.keys()) queueStatus(k);
     }
   }
   refreshSession();

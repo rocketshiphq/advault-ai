@@ -190,7 +190,7 @@ def public_ad(d: dict, user=None) -> dict:
 
 
 def save_ad(rec: dict, user: dict, board_ids: list[str], raw_path: str | None, saved_at=None,
-            favorited_by: list[str] | None = None, *, create_only: bool = False) -> tuple[dict, bool]:
+            favorited_by: list[str] | None = None, *, create_only: bool = False, preserve_existing: bool = False) -> tuple[dict, bool]:
     """Create or merge an ad. Returns (doc, created). Re-saving adds boards and the saver,
     and refreshes metadata, but never throws away media that was already re-hosted."""
     ref = db().collection("ads").document(rec["key"])
@@ -209,6 +209,11 @@ def save_ad(rec: dict, user: dict, board_ids: list[str], raw_path: str | None, s
             saved_by = cur.get("savedBy") or {}
             if user["uid"] not in saved_by:
                 saved_by[user["uid"]] = saver
+            if preserve_existing and not cur.get("deleted"):
+                upd = {**cur, "boardIds": boards, "savedBy": saved_by, "savedByUids": list(saved_by),
+                       "lastSavedAt": ts, "updatedAt": ts}
+                tx.set(ref, upd)
+                return upd, False
             media = merge_media(rec.get("media") or [], cur.get("media", []))
             upd = {**rec, "media": media, "boardIds": boards, "savedBy": saved_by,
                    "savedByUids": list(saved_by.keys()), "lastSavedAt": ts, "updatedAt": ts, "deleted": False}

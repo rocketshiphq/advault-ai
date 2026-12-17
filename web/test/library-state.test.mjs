@@ -7,6 +7,8 @@ const source = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const sections = [
   ['function params(', '\nasync function reload('],
   ['async function reload(', '\nfunction renderChipsKeeping('],
+  ['async function loadMore(', '\nasync function refreshItem('],
+  ['async function shareDialog(', '\n// ------------------------------------------------------------------ public share page'],
   ['async function refreshItem(', '\nconst brandName'],
   ['function renderBoardChips(', '\nconst loadTreeCounts'],
   ['function boardPicker(', '\nfunction adMenu('],
@@ -23,6 +25,7 @@ class Element {
   style = {};
   set innerHTML(value) { this.html = value; this.children = []; }
   get innerHTML() { return this.html || ''; }
+  replaceChildren(...children) { this.children = children; }
   appendChild(child) { this.children.push(child); return child; }
   querySelector(selector) {
     if (!this.selectors.has(selector)) this.selectors.set(selector, new Element());
@@ -181,4 +184,55 @@ test('detail unfavorite reconciles Favourites and keeps the detail open', async 
   assert.equal(h.state.items.length, 0);
   assert.equal(h.searches.length, 1);
   assert.equal(h.body.children.length, 1);
+});
+
+test('a failed library page waits for an explicit retry and uses the same offset', async () => {
+  const { context, state, timers, elements } = harness();
+  state.next = 36;
+  elements.set('#sentinel', { getBoundingClientRect: () => ({ top: 0 }) });
+  context.innerHeight = 800;
+  const offsets = [];
+  context.api = async (_, { body }) => {
+    offsets.push(body.offset);
+    if (offsets.length === 1) throw new Error('offline');
+    return { items: [ad({ key: 'meta_2' })], nextOffset: null };
+  };
+  await context.loadMore();
+  await context.loadMore();
+  assert.deepEqual(offsets, [36]);
+  assert.equal(timers.length, 0);
+  await elements.get('#loading').children[0].onclick();
+  assert.deepEqual(offsets, [36, 36]);
+  assert.equal(state.next, null);
+  assert.equal(state.items.length, 2);
+});
+
+test('an old failed page cannot replace the loading state of a new search', async () => {
+  const { context, state, elements } = harness();
+  state.next = 36;
+  context.api = async () => { throw new Error('offline'); };
+  const request = context.loadMore();
+  state.reqId++;
+  await request;
+  assert.equal(state.loading, true);
+  assert.equal(elements.get('#loading').children.length, 0);
+});
+
+test('a failed change restores the last confirmed share state in either direction', async () => {
+  for (const enabled of [false, true]) {
+    const { context, body } = harness();
+    Object.assign(context, { ORG_NAME: 'Example', shareUrl: path => path,
+      api: async () => { throw new Error('offline'); } });
+    const board = { id: 'board', name: 'Board', share: { enabled, token: 'example' } };
+    await context.shareDialog(board);
+    const toggle = body.children[0].querySelector('#pub');
+    toggle.checked = !enabled;
+    const request = toggle.onchange();
+    assert.equal(toggle.disabled, true);
+    await request;
+    assert.equal(toggle.checked, enabled);
+    assert.equal(toggle.disabled, false);
+    assert.equal(board.share.enabled, enabled);
+    assert.match(body.children[0].querySelector('#pubrow').innerHTML, enabled ? /example/ : /Off\./);
+  }
 });

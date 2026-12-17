@@ -97,9 +97,9 @@ function slides(ad) {
 
 // ------------------------------------------------------------------ state
 const S = {
-  user: null, nodes: [], tab: 'team', board: null, q: '',
+  user: null, nodes: [], view: 'lib', tab: 'team', board: null, q: '',
   f: { brand: [], format: [], platform: [], status: '', savedBy: [], from: '', to: '' },
-  items: [], total: 0, next: 0, facets: {}, loading: false, reqId: 0, treeRequest: 0, treeCountsRequest: 0,
+  items: [], total: 0, next: 0, facets: {}, loading: false, pageFailed: false, reqId: 0, treeRequest: 0, treeCountsRequest: 0,
   open: new Set(JSON.parse(localStorage.getItem('advault.open') || '[]')),
   treeQ: '',
 };
@@ -118,14 +118,16 @@ function route() {
 }
 function go(path, replace, state = {}) {
   path = appPath(path);
-  if (location.pathname === path) return;
+  if (location.pathname + location.search === path) return;
   history[replace ? 'replaceState' : 'pushState'](state, '', path);
 }
 window.addEventListener('popstate', () => {
   const r = route();
-  if (r.name !== 'lib') return location.reload();
+  if (r.name === 'share' || !$('#libraryTop')) return location.reload();
   closeModal(true);
-  if ((r.board || null) !== S.board) { S.board = r.board || null; renderTree(); renderHeading(); reload(); }
+  closePops();
+  $('.discover-dialog[open]')?.close();
+  if (r.name !== S.view || (r.board || null) !== S.board) showView(r);
   if (r.ad) openDetail(r.ad, true);
 });
 
@@ -182,6 +184,7 @@ window.addEventListener('message', (e) => {
 });
 
 function renderAccessScreen(title, message, action = '', error = '') {
+  $('.discover-dialog[open]')?.close();
   $('#app').innerHTML = `<main class="signin"><div class="box">
     <img src="${appPath('/favicon.png')}" width="52" height="52" alt="">
     <h1>${esc(title)}</h1>
@@ -208,11 +211,12 @@ function workspaceRail() {
 
 async function startApp() {
   const r = route();
+  S.view = r.name;
   S.board = r.board || null;
   $('#app').innerHTML = `<div class="shell">
     ${workspaceRail()}
-    <button class="side-backdrop" id="sideBackdrop" aria-label="Close boards" tabindex="-1" hidden></button>
-    <aside class="side" id="side" aria-label="Library navigation">
+    <button class="side-backdrop" id="sideBackdrop" aria-label="Close navigation" tabindex="-1" hidden></button>
+    <aside class="side" id="side" aria-label="AdVault navigation">
       <div class="brand"><img src="${appPath('/favicon.png')}" alt=""><span>AdVault<small>${esc(ORG_NAME)}</small></span></div>
       <button class="node allads" id="all" type="button"><span class="tw">${ICON.board}</span><span class="nm">All saved ads</span></button>
       <div class="section"><span>Boards</span><div class="section-actions">
@@ -228,9 +232,9 @@ async function startApp() {
       </div>
     </aside>
     <main class="main">
-      <header class="top">
+      <header class="top" id="libraryTop">
         <div class="toolbar">
-          <button class="btn menu-toggle" id="menuToggle" aria-label="Show boards" aria-expanded="false" aria-controls="side">${ICON.menu}</button>
+          <button class="btn menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="side">${ICON.menu}</button>
           <div class="heading" id="heading"></div>
           <button class="btn primary" id="uploadAd">${ICON.plus} Upload ads</button>
         </div>
@@ -270,7 +274,7 @@ async function startApp() {
   new IntersectionObserver((es) => { if (es[0].isIntersecting) loadMore(); }, { root: $('#scroller'), rootMargin: '600px' }).observe($('#sentinel'));
   renderTabs();
   const initialDetailRequest = detailRequest;
-  const firstPageLoad = reload();
+  const firstPageLoad = showView(r);
   await loadInitialTree(firstPageLoad, () => {
     if (r.ad && initialDetailRequest === detailRequest && route().ad === r.ad) openDetail(r.ad, true);
   });
@@ -281,9 +285,9 @@ function setBoardDrawer(open) {
   if (!side || side.classList.contains('open') === open) return;
   side.classList.toggle('open', open);
   $('#sideBackdrop').hidden = !open;
-  const toggle = $('#menuToggle');
-  toggle.setAttribute('aria-expanded', String(open));
-  (open ? $('#all') : toggle).focus();
+  document.querySelectorAll('.menu-toggle').forEach((toggle) => toggle.setAttribute('aria-expanded', String(open)));
+  const discover = S.view === 'discover';
+  (open ? $(discover ? '#discoverNav' : '#all') : $(discover ? '#discoverMenuToggle' : '#menuToggle')).focus();
 }
 
 function renderTabs() {
@@ -345,8 +349,14 @@ function treeMatches(n) {
 function renderTree() {
   const el = $('#tree');
   if (!el) return;
-  $('#all').classList.toggle('sel', !S.board);
-  $('#all').setAttribute('aria-current', S.board ? 'false' : 'page');
+  const focused = el.contains(document.activeElement) && document.activeElement.closest('.node')?.dataset.id;
+  const focusTarget = document.activeElement?.dataset?.a;
+  const allAds = S.view === 'lib' && !S.board;
+  $('#all').classList.toggle('sel', allAds);
+  $('#all').setAttribute('aria-current', allAds ? 'page' : 'false');
+  const discover = $('#discoverNav');
+  discover?.classList.toggle('sel', S.view === 'discover');
+  discover?.setAttribute('aria-current', S.view === 'discover' ? 'page' : 'false');
   el.innerHTML = '';
   const walk = (pid, depth) => {
     for (const n of children(pid)) {
@@ -354,18 +364,19 @@ function renderTree() {
       const open = S.treeQ || S.open.has(n.id);
       const row = h(`<div class="node ${S.board === n.id ? 'sel' : ''}" draggable="true" data-id="${n.id}" style="padding-left:${8 + depth * 16}px">
         <span class="tw">${n.type === 'folder' ? `<span class="tree-folder ${open ? 'expanded' : ''}">${ICON.chevron}${ICON.folder}</span>` : ICON.board}</span>
-        <span class="nm" title="${esc(n.name)}">${esc(n.name)}</span>
+        <button class="nm" type="button" title="${esc(n.name)}" ${n.type === 'folder' ? `aria-expanded="${!!open}"` : S.board === n.id ? 'aria-current="page"' : ''}>${esc(n.name)}</button>
         ${n.type === 'board' ? `<span class="ct">${n.count == null ? '…' : n.count}</span>` : ''}
         <span class="acts">${n.type === 'folder' ? `<button title="New board in folder" data-a="add">+</button>` : ''}<button title="More" data-a="more">⋮</button></span>
       </div>`);
       row.addEventListener('click', (e) => {
-        const a = e.target.closest('button');
+        const a = e.target.closest('button[data-a]');
         if (a) { e.stopPropagation(); return a.dataset.a === 'add' ? createNode('board', n.id) : nodeMenu(n, a); }
         if (n.type === 'folder') { S.open.has(n.id) ? S.open.delete(n.id) : S.open.add(n.id); saveOpen(); renderTree(); }
         else selectBoard(n.id);
       });
       wireDnD(row, n);
       el.appendChild(row);
+      if (focused === n.id) row.querySelector(focusTarget ? `button[data-a="${focusTarget}"]` : '.nm')?.focus({ preventScroll: true });
       if (n.type === 'folder' && open) walk(n.id, depth + 1);
     }
   };
@@ -377,12 +388,22 @@ function renderTree() {
 }
 
 function selectBoard(id) {
-  S.board = id;
   go(id ? `/board/${id}` : '/');
   setBoardDrawer(false);
+  const focusHeading = S.view === 'discover';
+  showView({ name: 'lib', board: id });
+  if (focusHeading) $('#heading h1')?.focus();
+}
+
+function showView({ name, board }) {
+  const discover = name === 'discover';
+  S.view = name;
+  S.board = board || null;
+  $('#libraryTop').hidden = discover;
+  $('#scroller').hidden = discover;
   renderTree();
   renderHeading();
-  reload();
+  return reload();
 }
 
 async function createNode(type, parentId) {
@@ -477,6 +498,7 @@ function wireRootDrop(el) {
 }
 function clearDrop() { document.querySelectorAll('.drop-in,.drop-before,.drop-after').forEach((x) => x.classList.remove('drop-in', 'drop-before', 'drop-after')); }
 
+
 // ------------------------------------------------------------------ heading + filters
 function renderHeading() {
   const el = $('#heading');
@@ -485,7 +507,7 @@ function renderHeading() {
   const parent = b && b.parentId && nodeById(b.parentId);
   el.innerHTML = `<div class="heading-title">
     ${b ? `<p class="board-path">${esc(parent ? pathOf(parent) : 'Boards')}</p>` : ''}
-    <h1>${b ? esc(b.name) : 'Creative library'}</h1>
+    <h1 tabindex="-1">${b ? esc(b.name) : 'Creative library'}</h1>
     <p class="result-count">${S.total.toLocaleString()} ${S.total === 1 ? 'ad' : 'ads'}</p>
   </div>${b ? `<button class="btn" id="shareBtn">${ICON.link} Share</button>` : ''}`;
   if (b) $('#shareBtn').onclick = () => shareDialog(b);
@@ -565,7 +587,7 @@ document.addEventListener('click', closePops);
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || e.defaultPrevented) return;
   if ($(POPUP_SELECTOR)) {
-    const anchor = $('.detail-panel > .menu')?.anchor;
+    const anchor = $(POPUP_SELECTOR)?.anchor;
     closePops();
     anchor?.focus();
   }
@@ -580,6 +602,7 @@ function params(offset) {
 
 async function reload(keepPop) {
   const id = ++S.reqId;
+  S.pageFailed = false;
   S.loading = true;
   $('#loading').textContent = 'Loading…';
   try {
@@ -590,7 +613,11 @@ async function reload(keepPop) {
     grid.innerHTML = '';
     for (const ad of d.items) grid.appendChild(card(ad));
     if (!d.items.length) grid.appendChild(emptyState());
-  } catch (e) { toast(e.message); }
+  } catch (e) {
+    if (id !== S.reqId) return;
+    S.next = null;
+    toast(e.message);
+  }
   S.loading = false;
   $('#loading').textContent = '';
   if (!keepPop) renderChips(); else { const open = document.querySelector('.chip .pop'); renderChipsKeeping(open); }
@@ -619,7 +646,7 @@ function emptyState() {
 }
 
 async function loadMore() {
-  if (S.loading || S.next == null || !S.items.length) return;
+  if (S.view === 'discover' || S.loading || S.pageFailed || S.next == null || !S.items.length) return;
   S.loading = true;
   const id = S.reqId;
   $('#loading').textContent = 'Loading more…';
@@ -631,7 +658,20 @@ async function loadMore() {
     const fresh = d.items.filter((x) => !have.has(x.key));
     S.items.push(...fresh); S.next = d.nextOffset;
     for (const ad of fresh) $('#grid').appendChild(card(ad));
-  } catch (e) { toast(e.message); }
+  } catch (e) {
+    if (id !== S.reqId) return;
+    S.loading = false;
+    S.pageFailed = true;
+    const retry = h('<button type="button" class="btn">Retry loading more ads</button>');
+    retry.onclick = () => {
+      if (id !== S.reqId) return;
+      S.pageFailed = false;
+      return loadMore();
+    };
+    $('#loading').replaceChildren(retry);
+    toast(e.message);
+    return;
+  }
   S.loading = false;
   $('#loading').textContent = '';
   // If the sentinel is still on screen (tall viewport), keep loading.
@@ -813,14 +853,14 @@ function renderBoardChips(el, ad) {
 const loadTreeCounts = debounce(loadFreshTreeCounts, 400);
 
 /** Board picker with search, keyboard navigation and create-new. */
-function boardPicker(anchor, ad) {
+function boardPicker(anchor, ad, onSave) {
   closePops();
   const panel = document.querySelector('.detail-panel');
-  const menu = h('<div class="menu" role="listbox"><input placeholder="Search or create a board" aria-label="Search boards"><div class="list"></div></div>');
+  const menu = h(`<div class="menu" role="${onSave ? 'dialog' : 'listbox'}"${onSave ? ' aria-label="Save to board"' : ''}><input placeholder="Search or create a board" aria-label="Search boards"><div class="list"></div></div>`);
   menu.onclick = (e) => e.stopPropagation();
   const input = menu.querySelector('input');
   const list = menu.querySelector('.list');
-  let active = 0, rows = [];
+  let active = 0, rows = [], saving = false;
   const draw = () => {
     const q = input.value.trim().toLowerCase();
     rows = S.nodes.filter((n) => n.type === 'board' && (!q || pathOf(n).toLowerCase().includes(q))).sort((a, b) => pathOf(a).localeCompare(pathOf(b))).map((n) => ({ n }));
@@ -830,17 +870,35 @@ function boardPicker(anchor, ad) {
       : `<button class="${i === active ? 'active' : ''}" data-i="${i}">${ad.boardIds.includes(r.n.id) ? '✓ ' : ''}${esc(pathOf(r.n))}</button>`).join('') || '<div class="grp">No boards yet</div>';
   };
   const choose = async (i) => {
-    const r = rows[i]; if (!r) return;
-    let id = r.n && r.n.id;
-    if (r.create) { const { node } = await api('/api/nodes', { method: 'POST', body: { type: 'board', name: r.create, parentId: null } }); id = node.id; await loadTree(); }
-    const on = ad.boardIds.includes(id);
-    await api(`/api/ads/${ad.key}`, { method: 'PATCH', body: on ? { removeBoards: [id] } : { addBoards: [id] } });
-    closePops();
-    const n = await refreshItem(ad.key);
-    if (n) Object.assign(ad, n);
-    S.treeCountsRequest += 1;
-    loadTreeCounts();
-    if (panel?.contains(anchor) && document.body.contains(panel) && n) renderDetail(n, false);
+    const r = rows[i]; if (!r || saving) return;
+    saving = true;
+    try {
+      let id = r.n && r.n.id;
+      if (r.create) {
+        const { node } = await api('/api/nodes', { method: 'POST', body: { type: 'board', name: r.create, parentId: null } });
+        r.n = node;
+        r.create = null;
+        id = node.id;
+        await loadTree();
+        draw();
+      }
+      const on = ad.boardIds.includes(id);
+      if (onSave) {
+        if (on) toast(`Already saved to ${boardName(id)}`);
+        else await onSave(id);
+        if (menu.isConnected) { menu.remove(); anchor.focus(); }
+        return;
+      }
+      await api(`/api/ads/${ad.key}`, { method: 'PATCH', body: on ? { removeBoards: [id] } : { addBoards: [id] } });
+      closePops();
+      const n = await refreshItem(ad.key);
+      if (n) Object.assign(ad, n);
+      S.treeCountsRequest += 1;
+      loadTreeCounts();
+      if (panel?.contains(anchor) && document.body.contains(panel) && n) renderDetail(n, false);
+    } catch (e) {
+      toast(e.message);
+    } finally { saving = false; }
   };
   input.oninput = () => { active = 0; draw(); };
   input.onkeydown = (e) => {
@@ -891,7 +949,7 @@ let detailRequest = 0;
 
 async function openDetail(key, noPush, preloaded) {
   const request = ++detailRequest;
-  const path = location.pathname;
+  const path = location.pathname + location.search;
   let ad = preloaded;
   if (!ad) {
     try { ad = (await api(`/api/ads/${key}`)).ad; } catch (e) {
@@ -899,7 +957,7 @@ async function openDetail(key, noPush, preloaded) {
       return;
     }
   }
-  if (request !== detailRequest || path !== location.pathname) return;
+  if (request !== detailRequest || path !== location.pathname + location.search) return;
   if (!noPush) go(`/ad/${key}`, false, { board: S.board });
   renderDetail(ad, false);
 }
@@ -968,8 +1026,8 @@ function renderDetail(ad, readOnly, standalone = false) {
     ${[...Object.values(ad.text), ...(ad.cards || []).flatMap(c => [c.body, c.title, c.description])].some(v => hasProductTemplate(v, ad.platform)) ? '<div class="copy">[Dynamic product text] marks a catalogue field left unresolved by Meta. The original source copy is preserved.</div>' : ''}
     ${t.body ? `<div><div class="kv"><dt>Ad copy</dt></div><div class="copy">${esc(t.body)}</div></div>` : ''}
     <dl class="kv">${rows.map(([k, v, raw]) => `<dt>${esc(k)}</dt><dd>${raw ? v : esc(v)}</dd>`).join('')}</dl>
-    ${list.some((m) => m.kind === 'video') ? `<div><div class="kv"><dt>Transcript</dt><dd>${tr.status === 'done' ? esc(tr.language ? `Language: ${tr.language}` : '') : esc(tr.status === 'no_speech' ? 'No speech detected' : tr.status === 'no_audio' ? 'No audio track' : tr.status === 'error' ? 'Transcription failed' : 'Transcribing… (usually under a minute)')}
-      ${!readOnly && tr.status && tr.status !== 'pending' && tr.status !== 'running' ? ' <button class="linkbtn" data-a="retx">Re-run</button>' : ''}</dd></div>
+    ${list.some((m) => m.kind === 'video') ? `<div><div class="kv"><dt>Transcript</dt><dd>${tr.status === 'done' ? esc(tr.language ? `Language: ${tr.language}` : '') : esc(tr.status === 'no_speech' ? 'No speech detected' : tr.status === 'no_audio' ? 'No audio track' : tr.status === 'manual' ? 'Not transcribed' : tr.status === 'error' ? 'Transcription failed' : 'Transcribing… (usually under a minute)')}
+      ${!readOnly && tr.status && tr.status !== 'pending' && tr.status !== 'running' ? ' <button class="linkbtn" data-a="retx">' + (tr.status === 'manual' ? 'Transcribe' : 'Re-run') + '</button>' : ''}</dd></div>
       ${tr.segments && tr.segments.length ? `<div class="transcript">${tr.segments.map((s) => `<p><time data-t="${s.start}">${Math.floor(s.start / 60)}:${String(Math.floor(s.start % 60)).padStart(2, '0')}</time>${esc(s.text)}</p>`).join('')}</div>` : ''}</div>` : ''}
     ${ad.cards && ad.cards.length > 1 ? `<div><div class="kv"><dt>${ad.isDco ? 'Variants' : 'Cards'} (${ad.cards.length})</dt></div><div class="cardlist">${ad.cards.map((c, i) => `<div class="c"><b>${i + 1}. ${esc(displayCopy(c.title, ad.platform))}</b>${c.body ? `<div>${esc(displayCopy(c.body, ad.platform))}</div>` : ''}${c.cta ? `<div style="color:var(--muted)">${esc(c.cta)}${c.landingUrl ? ' · ' + esc(c.landingUrl) : ''}</div>` : ''}</div>`).join('')}</div></div>` : ''}
   `;
@@ -1177,8 +1235,20 @@ async function shareDialog(n) {
     if (a && a.dataset.a === 'team') copy(team);
     if (a && a.dataset.a === 'pub') copy(pubrow.querySelector('input').value);
   };
-  m.querySelector('#pub').onchange = async (e) => {
-    try { const { share } = await api(`/api/nodes/${n.id}/share`, { method: 'POST', body: { enabled: e.target.checked } }); n.share = share; drawPub(share); loadTree(); } catch (err) { toast(err.message); }
+  const toggle = m.querySelector('#pub');
+  toggle.onchange = async () => {
+    toggle.disabled = true;
+    try {
+      const { share } = await api(`/api/nodes/${n.id}/share`, { method: 'POST', body: { enabled: toggle.checked } });
+      n.share = share;
+      drawPub(share);
+      loadTree();
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      toggle.checked = !!n.share?.enabled;
+      toggle.disabled = false;
+    }
   };
   document.body.appendChild(m);
 }

@@ -6,37 +6,37 @@
   if (window.AdVaultUI) return;
 
   const CSS = `
-  :host{all:initial;display:block;font:13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c1e21}
+  :host{all:initial;display:block;font:13px/1.3 "Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#2c3654}
   .bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;margin:0}
-  .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:7px 12px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;background:#5b3df5;color:#fff;transition:filter .15s}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:7px 12px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;background:#0d1b3e;color:#fff;transition:filter .15s}
   .btn:hover{filter:brightness(1.08)} .btn:disabled{opacity:.7;cursor:default}
   .btn.saved{background:#0a9f6c} .btn.error{background:#d93636} .btn.signin{background:#334}
-  .drop{border:1px solid #d0d4da;background:#fff;color:#333;border-radius:8px;padding:6px 8px;cursor:pointer;font:600 12px/1 inherit;font-family:inherit;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drop{border:1px solid #d8dee7;background:#fff;color:#333;border-radius:8px;padding:6px 8px;cursor:pointer;font:600 12px/1 inherit;font-family:inherit;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .drop:hover{background:#f3f4f6}
-  .msg{font-size:12px;color:#65676b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .msg{font-size:12px;color:#4d5a78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .msg.err{color:#d93636}
   svg{width:14px;height:14px;flex:none}
   .spin{animation:s 0.8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
   `;
   const PANEL_CSS = `
   :host{all:initial}
-  .panel{pointer-events:auto;box-sizing:border-box;position:fixed;z-index:2147483646;width:300px;max-height:380px;display:flex;flex-direction:column;background:#fff;color:#1c1e21;border:1px solid #d0d4da;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
-  input{flex:none;min-width:0;margin:8px;padding:8px 10px;border:1px solid #d0d4da;border-radius:7px;font:inherit;outline:none}
-  input:focus{border-color:#5b3df5;box-shadow:0 0 0 3px rgba(91,61,245,.15)}
+  .panel{pointer-events:auto;box-sizing:border-box;position:fixed;z-index:2147483646;width:300px;max-height:380px;display:flex;flex-direction:column;background:#fff;color:#2c3654;border:1px solid #d8dee7;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);font:13px/1.3 "Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+  input{flex:none;min-width:0;margin:8px;padding:8px 10px;border:1px solid #d8dee7;border-radius:7px;font:inherit;outline:none}
+  input:focus{border-color:#0d1b3e;box-shadow:0 0 0 3px rgba(13,27,62,.15)}
   ul{list-style:none;margin:0;padding:0 0 6px;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
   li{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;user-select:none}
-  li.folder{color:#65676b;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;cursor:default;padding-top:10px}
-  li.active{background:#efeafe} li.create{color:#5b3df5;font-weight:600}
+  li.folder{color:#4d5a78;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;cursor:default;padding-top:10px}
+  li.active{background:#e2e8f1} li.create{color:#0d1b3e;font-weight:600}
   .box{width:15px;height:15px;border:1.5px solid #9aa0a6;border-radius:4px;flex:none;display:grid;place-items:center}
-  li.on .box{background:#5b3df5;border-color:#5b3df5}
+  li.on .box{background:#0d1b3e;border-color:#0d1b3e}
   li.on .box::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
   .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .context{display:block;font-size:11px;color:#65676b;overflow:hidden;text-overflow:ellipsis}
+  .context{display:block;font-size:11px;color:#4d5a78;overflow:hidden;text-overflow:ellipsis}
   .count{color:#8a8d91;font-size:11px}
-  .foot{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #eceef1;padding:8px 10px;background:#fafbfc}
-  .foot span{color:#65676b;font-size:12px}
-  .foot button{border:0;border-radius:7px;padding:7px 12px;background:#5b3df5;color:#fff;font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
-  .empty{padding:14px;color:#65676b}
+  .foot{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #d8dee7;padding:8px 10px;background:#fafbfc}
+  .foot span{color:#4d5a78;font-size:12px}
+  .foot button{border:0;border-radius:7px;padding:7px 12px;background:#0d1b3e;color:#fff;font:600 12px/1 inherit;font-family:inherit;cursor:pointer}
+  .empty{padding:14px;color:#4d5a78}
   `;
   const ICON = {
     save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
@@ -307,7 +307,7 @@
     if (!wrap) {
       wrap = document.createElement('div');
       wrap.setAttribute('data-advault-floating', '');
-      Object.assign(wrap.style, { position: 'fixed', right: '18px', bottom: '18px', zIndex: '2147483645', background: '#fff', borderRadius: '12px', boxShadow: '0 8px 28px rgba(0,0,0,.22)', padding: '4px 12px', display: 'flex', alignItems: 'center', gap: '10px', font: '12px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif', color: '#555', maxWidth: '420px' });
+      Object.assign(wrap.style, { position: 'fixed', right: '18px', bottom: '18px', zIndex: '2147483645', background: '#fff', borderRadius: '12px', boxShadow: '0 8px 28px rgba(0,0,0,.22)', padding: '4px 12px', display: 'flex', alignItems: 'center', gap: '10px', font: '12px/1.2 "Open Sans",-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif', color: '#555', maxWidth: '420px' });
       (document.body || document.documentElement).appendChild(wrap);
     }
     wrap.style.display = '';

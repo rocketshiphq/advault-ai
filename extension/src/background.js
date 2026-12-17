@@ -15,6 +15,9 @@ function fromAdVault(sender) {
     return url.origin === trusted.origin && (url.pathname === prefix || url.pathname.startsWith(prefix + '/'));
   });
 }
+function fromExtensionPopup(sender) {
+  return sender.id === chrome.runtime.id && sender.url === chrome.runtime.getURL('popup/popup.html');
+}
 // Hosts the extension may fetch media from when the server could not (mirrors the server allowlist).
 const MEDIA_HOSTS = ['fbcdn.net', 'cdninstagram.com', 'tiktokcdn.com', 'tiktokcdn-us.com', 'tiktokcdn-eu.com', 'tiktokv.com', 'tiktok.com', 'byteimg.com', 'ibyteimg.com', 'pinimg.com', 'licdn.com', 'ytimg.com'];
 const mediaHostOk = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && MEDIA_HOSTS.some((h) => x.hostname === h || x.hostname.endsWith('.' + h)); } catch (_) { return false; } };
@@ -183,7 +186,7 @@ async function handle(msg, sender) {
       if (!fromAdVault(sender)) return { ok: false, error: 'Wrong origin' };
       return acceptSession(msg.session || {});
     case 'signOut':
-      if (!fromAdVault(sender)) return { ok: false, error: 'Wrong origin' };
+      if (!fromAdVault(sender) && !fromExtensionPopup(sender)) return { ok: false, error: 'Wrong origin' };
       await setSession(null);
       return { ok: true };
     case 'signIn':

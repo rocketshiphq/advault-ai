@@ -23,7 +23,7 @@ function worker(initial, fetch) {
    setAccessLevel: async () => {},
   } },
   tabs: { query: async () => [{ id: 1 }], sendMessage: async (_id, msg) => { broadcasts.push(msg); } },
-  runtime: { onMessage: { addListener() {} }, onInstalled: { addListener() {} } },
+  runtime: { id: 'extension-id', getURL: path => `chrome-extension://extension-id/${path}`, onMessage: { addListener() {} }, onInstalled: { addListener() {} } },
   declarativeNetRequest: { updateSessionRules: async () => {} },
  };
  const context = {
@@ -44,12 +44,12 @@ const oldSession = {
 };
 const response = (status, data = {}) => ({ ok: status < 400, status, json: async () => data });
 
-function core() {
+function core(schedule = setTimeout) {
  const events = {}, sent = [], replies = [];
  let listener;
  const window = {addEventListener:(name, fn)=>{events[name]=fn;},postMessage(){}};
  const chrome = {runtime:{onMessage:{addListener:fn=>{listener=fn;}},sendMessage:(msg,cb)=>{sent.push(msg);replies.push(cb);}}};
- vm.runInNewContext(load('content/core.js'), {window,chrome,location:{origin:'https://www.linkedin.com',href:'https://www.linkedin.com/ad-library'},setTimeout,clearTimeout,console});
+ vm.runInNewContext(load('content/core.js'), {window,chrome,location:{origin:'https://www.linkedin.com',href:'https://www.linkedin.com/ad-library'},setTimeout:schedule,clearTimeout,console});
  return {api:window.AdVault,events,sent,replies,receive:msg=>listener(msg)};
 }
 test('late startup response cannot overwrite a newer session broadcast', async()=>{
@@ -63,6 +63,25 @@ test('returning to a tab rereads the extension session',async()=>{
  h.replies.at(-1)({session:{email:'a@example.com'}});await tick();
  assert.equal(h.api.session()?.email,'a@example.com');
 });
+test('late status replies cannot replace a newer account’s badges or sign it out', async () => {
+ for (const old of [{ status: { k: { boardIds: ['old'] } } }, { signedOut: true, error: 'expired' }]) {
+  const timers = [];
+  const h = core(fn => timers.push(fn));
+  h.receive({ type: 'session', session: { email: 'old@example.com' } });
+  h.api.register('k', { update() {} });
+  const first = timers.shift()();
+  const oldReply = h.replies.at(-1);
+  h.receive({ type: 'session', session: { email: 'new@example.com' } });
+  const second = timers.shift()();
+  h.replies.at(-1)({ status: { k: { boardIds: ['new'] } } });
+  await second;
+  oldReply(old);
+  await first;
+  assert.equal(h.api.session().email, 'new@example.com');
+  assert.equal(h.api.status('k').boardIds[0], 'new');
+ }
+});
+
 test('same-user website reconnection broadcasts refreshed public session', async () => {
  const h = worker(oldSession);
  await h.reconnect();
@@ -104,6 +123,39 @@ test('an outstanding refresh cannot reverse an explicit website sign-out', async
  completion.resolve(response(200, { id_token: 'late-old-token' }));
  await pending;
  assert.equal(await h.context.getSession(), null);
+});
+
+test('popup sign-out is trusted only from this exact extension popup; site sign-out remains trusted', async () => {
+ const h = worker(oldSession);
+ const popup = { id: 'extension-id', url: 'chrome-extension://extension-id/popup/popup.html' };
+ assert.equal((await h.context.handle({ type: 'signOut' }, popup)).ok, true);
+ assert.equal(await h.context.getSession(), null);
+ await h.reconnect();
+ assert.equal((await h.context.handle({ type: 'signOut' }, { id: 'extension-id', url: 'chrome-extension://extension-id/other.html' })).error, 'Wrong origin');
+ assert.equal((await h.context.getSession()).email, oldSession.email);
+ assert.equal((await h.context.handle({ type: 'signOut' }, { url: 'https://web.example.test/', frameId: 0 })).ok, true);
+ assert.equal(await h.context.getSession(), null);
+});
+
+test('status requests are chunked to 300 keys and failed chunks stay unknown', async () => {
+ const timers = [];
+ const h = core(fn => timers.push(fn));
+ h.receive({ type: 'session', session: { email: 'user@example.com' } });
+ for (let i = 0; i < 650; i++) h.api.register(`key-${i}`, { update() {} });
+ const flush = timers.shift()();
+ for (const length of [300, 300, 50]) {
+  const { keys } = h.sent.at(-1);
+  assert.equal(keys.length, length);
+  const first = keys[0];
+  h.replies.at(-1)(first === 'key-300' ? { error: 'offline' } : { status: { [first]: { saved: true } } });
+  await tick();
+ }
+ await flush;
+ assert.equal(h.api.status('key-0').saved, true);
+ assert.equal(h.api.status('key-300'), undefined);
+ assert.equal(h.api.status('key-600').saved, true);
+ assert.equal(h.api.status('key-649'), null);
+ assert.equal(timers.length, 0);
 });
 
 test('an old API rejection cannot clear the reconnected extension session', async () => {
