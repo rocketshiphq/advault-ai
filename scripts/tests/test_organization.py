@@ -45,3 +45,5 @@ def test_api_environment_uses_a_separator_that_allows_commas():
     env = organization.gcloud_env({**EXAMPLE, "webOrigins": ["https://a.example.com", "https://b.example.com"]})
     assert env.startswith("^##^") and "ADVAULT_WEB_ORIGINS=https://a.example.com,https://b.example.com" in env
     assert "ADVAULT_DOMAIN=example.com" in env
+
+
