@@ -8,6 +8,7 @@
     "https://advault.example.com"
   ],
   "extensionInstallURL": "",
+  "extensionOrigins": [],
   "firebase": {
     "apiKey": "your-firebase-web-api-key",
     "authDomain": "example-advault.firebaseapp.com",

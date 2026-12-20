@@ -23,3 +23,15 @@ def test_extension_payload_normalises(name):
     if payload["format"] == "video" and platform != "youtube":
         assert any(m["kind"] == "poster" for m in rec["media"]) or platform == "tiktok_organic"
     assert rec["brand"]["name"] or platform == "tiktok"
+
+
+def test_extension_cors_requires_exact_configured_origin(monkeypatch):
+    import importlib
+    import main
+    monkeypatch.setenv("ADVAULT_EXTENSION_ORIGINS", "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+    monkeypatch.setenv("ADVAULT_WEB_ORIGINS", "https://advault.example.com")
+    main = importlib.reload(main)
+    assert main.ALLOWED_ORIGINS.fullmatch("https://advault.example.com")
+    assert main.ALLOWED_ORIGINS.fullmatch("chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+    assert not main.ALLOWED_ORIGINS.fullmatch("chrome-extension://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
+
