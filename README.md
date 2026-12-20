@@ -71,6 +71,7 @@ scripts/organization.py render
 | `apiBaseURL` | The Cloud Run service's URL (an https origin). |
 | `webBaseURL` | Where people open the library. Share links use it. |
 | `webOrigins` | Origins that serve the website, for example `https://<site>.web.app`. The first is the primary one: the API allows it for CORS and the extension gets host access to it. The extension accepts sign-in only from these origins and `webBaseURL`. |
+| `extensionOrigins` | Exact Chrome extension origins allowed by backend CORS. Set this to the installed extension origin, for example `chrome-extension://<32-character-id>`. Empty by default. |
 | `extensionInstallURL` | Optional. Where "Get the Chrome extension" points. Defaults to the ZIP that `tools/deploy-web.sh` publishes at `/downloads/advault-extension.zip`. An https URL also adds a `/install` redirect. |
 | `firebase.*` | The Firebase web app's `apiKey`, `authDomain`, `projectId` and `appId` (Firebase console, Project settings). These are public client settings, not secrets. |
 | `gcp.project`, `gcp.region` | The Google Cloud project and region. |
