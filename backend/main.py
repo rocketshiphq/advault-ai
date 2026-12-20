@@ -21,7 +21,8 @@ if os.environ.get("K_SERVICE"):
 
 # The extension, local development and the primary website origin (the first of webOrigins).
 _WEB = setting_list("ADVAULT_WEB_ORIGINS", "webOrigins")[:1]
-ALLOWED_ORIGINS = re.compile(r"^(chrome-extension://[a-p]{32}|" + "".join(re.escape(o) + "|" for o in _WEB) + r"http://localhost:\d+)$")
+_EXTENSION_ORIGINS = setting_list("ADVAULT_EXTENSION_ORIGINS", "extensionOrigins")
+ALLOWED_ORIGINS = re.compile(r"^(" + "".join(re.escape(o) + "|" for o in (*_EXTENSION_ORIGINS, *_WEB)) + r"http://localhost:\d+)$")
 KEY_RE = re.compile(r"^[a-z_]{2,20}_[A-Za-z0-9_-]{1,64}$")
 NAME_MAX = 120
 UPLOAD_MAX_BYTES = 30 * 1024 * 1024
