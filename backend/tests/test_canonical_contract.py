@@ -26,12 +26,11 @@ def test_extension_payload_normalises(name):
 
 
 def test_extension_cors_requires_exact_configured_origin(monkeypatch):
-    import importlib
-    import main
+    import runpy
+    from pathlib import Path
     monkeypatch.setenv("ADVAULT_EXTENSION_ORIGINS", "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
     monkeypatch.setenv("ADVAULT_WEB_ORIGINS", "https://advault.example.com")
-    main = importlib.reload(main)
-    assert main.ALLOWED_ORIGINS.fullmatch("https://advault.example.com")
-    assert main.ALLOWED_ORIGINS.fullmatch("chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
-    assert not main.ALLOWED_ORIGINS.fullmatch("chrome-extension://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
-
+    allowed = runpy.run_path(str(Path(__file__).resolve().parents[1] / "main.py"))["ALLOWED_ORIGINS"]
+    assert allowed.fullmatch("https://advault.example.com")
+    assert allowed.fullmatch("chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+    assert not allowed.fullmatch("chrome-extension://bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")

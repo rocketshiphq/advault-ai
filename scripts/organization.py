@@ -87,6 +87,12 @@ def problems(config):
             parts = urlsplit(value) if isinstance(value, str) else None
             if not parts or parts.scheme != "https" or not parts.hostname or parts.path or parts.query or parts.fragment:
                 found.append(f"webOrigins[{index}] must be an https origin such as https://advault.example.com")
+    extension_origins = config.get("extensionOrigins", [])
+    if not isinstance(extension_origins, list) or not all(
+        isinstance(value, str) and re.fullmatch(r"chrome-extension://[a-p]{32}", value)
+        for value in extension_origins
+    ):
+        found.append("extensionOrigins must list exact Chrome extension origins")
     install = lookup(config, "extensionInstallURL")
     if install is not None and not (isinstance(install, str) and (install.startswith("https://") or install.startswith("/"))):
         found.append("extensionInstallURL must be an https URL or a path on the website")
@@ -113,6 +119,8 @@ def api_environment(config):
         "ADVAULT_WEB_ORIGINS": ",".join(lookup(config, "webOrigins", [])),
         "ADVAULT_EXTRA_GCS_BUCKETS": ",".join(lookup(config, "media.extraGcsBuckets", [])),
     }
+    if "extensionOrigins" in config:
+        env["ADVAULT_EXTENSION_ORIGINS"] = ",".join(config["extensionOrigins"])
     return env
 
 

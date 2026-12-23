@@ -47,3 +47,17 @@ def test_api_environment_uses_a_separator_that_allows_commas():
     assert "ADVAULT_DOMAIN=example.com" in env
 
 
+
+
+def test_extension_origins_are_explicit_and_reach_the_api():
+    first = "chrome-extension://" + "a" * 32
+    second = "chrome-extension://" + "b" * 32
+    config = {**EXAMPLE, "extensionOrigins": [first, second]}
+    assert not organization.problems(config)
+    assert f"ADVAULT_EXTENSION_ORIGINS={first},{second}" in organization.gcloud_env(config)
+    assert organization.api_environment({**config, "extensionOrigins": []})["ADVAULT_EXTENSION_ORIGINS"] == ""
+    del config["extensionOrigins"]
+    assert "ADVAULT_EXTENSION_ORIGINS" not in organization.api_environment(config)
+    for invalid in [first, [first + "/path"], ["chrome-extension://*"], [first + "," + second], [None]]:
+        assert any(issue.startswith("extensionOrigins") for issue in
+                   organization.problems({**config, "extensionOrigins": invalid}))
