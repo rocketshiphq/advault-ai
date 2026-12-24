@@ -54,7 +54,10 @@ function harness(initial = ad()) {
   let current = initial;
   let reads = 0;
   const searches = [];
+  const marks = [];
   const context = vm.createContext({
+    auth: { currentUser: { refreshToken: 'test-refresh' } }, isExplicitlySignedOut: () => false,
+    performance: { getEntriesByName: name => marks.filter(mark => mark === name), mark: name => marks.push(name) },
     S: state, document: { body, querySelector: selector => elements.get(selector) || null },
     $: selector => elements.get(selector), setTimeout: fn => { timers.push(fn); },
     h: () => new Element(), card: value => ({ ad: value }), emptyState: () => ({}),
@@ -81,7 +84,7 @@ function harness(initial = ad()) {
   });
   vm.runInContext(functions, context);
   return {
-    context, state, body, timers, searches, elements,
+    context, state, body, timers, searches, elements, marks,
     setAd: value => { current = value; }, reads: () => reads,
     async tick() { const fn = timers.shift(); assert.ok(fn, 'a poll is scheduled'); await fn(); },
     modal: () => body.children.at(-1),
@@ -235,4 +238,93 @@ test('a failed change restores the last confirmed share state in either directio
     assert.equal(board.share.enabled, enabled);
     assert.match(body.children[0].querySelector('#pubrow').innerHTML, enabled ? /example/ : /Off\./);
   }
+});
+
+test('an initially visible sentinel fills a tall viewport after the smaller first page', async () => {
+  const h = harness(), pages = [];
+  h.context.innerHeight = 1200;
+  h.elements.set('#sentinel', { getBoundingClientRect: () => ({ top: 900 }) });
+  h.context.api = async (_path, { body }) => {
+    pages.push([body.offset, body.limit]);
+    const items = Array.from({ length: body.limit }, (_, i) => ad({ key: String(body.offset + i) }));
+    return { items, total: 54, nextOffset: body.offset ? null : 18, facets: {} };
+  };
+  await h.context.reload();
+  assert.equal(h.state.items.length, 18);
+  await h.tick();
+  assert.deepEqual(pages, [[0, 18], [18, 36]]);
+  assert.equal(new Set(h.state.items.map(x => x.key)).size, 54);
+  assert.equal(h.timers.length, 0);
+});
+
+test('a matching initial page renders without a second search and marks readiness once', async () => {
+  const h = harness();
+  const page = { key: JSON.stringify(h.context.params(0)), data: {
+    items: [ad({ key: 'synthetic-initial' })], total: 1, nextOffset: null, facets: {},
+  } };
+  await h.context.reload(false, page);
+  assert.equal(h.searches.length, 0);
+  assert.equal(h.elements.get('#grid').children[0].ad.key, 'synthetic-initial');
+  assert.deepEqual(h.marks, ['advault:list-ready']);
+  await h.context.reload();
+  assert.equal(h.searches.length, 1);
+  assert.deepEqual(h.marks, ['advault:list-ready']);
+});
+
+test('a changed filter cannot consume a previously authorized first page', async () => {
+  const h = harness();
+  const page = { key: JSON.stringify(h.context.params(0)), data: {
+    items: [ad({ key: 'old-filter' })], total: 1, nextOffset: null, facets: {},
+  } };
+  h.state.q = 'new filter';
+  await h.context.reload(false, page);
+  assert.equal(h.searches.length, 1);
+  assert.notEqual(h.elements.get('#grid').children[0].ad.key, 'old-filter');
+});
+
+test('the first-page failure clears the list, never marks readiness and requires retry', async () => {
+  const h = harness();
+  const page = { key: JSON.stringify(h.context.params(0)), error: new Error('offline') };
+  await h.context.reload(false, page);
+  assert.equal(h.searches.length, 0);
+  assert.equal(h.state.items.length, 0);
+  assert.equal(h.elements.get('#grid').children.length, 0);
+  assert.deepEqual(h.marks, []);
+  await h.elements.get('#loading').children[0].onclick();
+  assert.equal(h.searches.length, 1);
+  assert.deepEqual(h.marks, ['advault:list-ready']);
+});
+
+test('an invalidated first-page response cannot render or mark readiness', async () => {
+  const h = harness();
+  let resolve;
+  h.context.api = () => new Promise(done => { resolve = done; });
+  const pending = h.context.reload();
+  h.state.reqId++;
+  resolve({ items: [ad()], total: 1, nextOffset: null, facets: {} });
+  await pending;
+  assert.equal(h.state.items.length, 0);
+  assert.equal(h.elements.get('#grid').children.length, 0);
+  assert.deepEqual(h.marks, []);
+});
+
+test('a confirmed empty list marks readiness without stale cards', async () => {
+  const h = harness();
+  h.context.api = async () => ({ items: [], total: 0, nextOffset: null, facets: {} });
+  await h.context.reload();
+  assert.equal(h.state.items.length, 0);
+  assert.equal(h.elements.get('#grid').children.length, 1);
+  assert.deepEqual(h.marks, ['advault:list-ready']);
+});
+
+test('an account replacement before the auth notification cannot render the pending page', async () => {
+  const h = harness();
+  let resolve;
+  h.context.api = () => new Promise(done => { resolve = done; });
+  const pending = h.context.reload();
+  h.context.auth.currentUser = { refreshToken: 'another-session' };
+  resolve({ items: [ad()], total: 1, nextOffset: null, facets: {} });
+  await pending;
+  assert.equal(h.elements.get('#grid').children.length, 0);
+  assert.deepEqual(h.marks, []);
 });

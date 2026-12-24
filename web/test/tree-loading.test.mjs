@@ -17,7 +17,9 @@ function harness(countsResult) {
   const paths = [];
   const renders = [];
   const messages = [];
+  const tree = {};
   const context = vm.createContext({
+    $: () => tree,
     S: state,
     api: async path => {
       paths.push(path);

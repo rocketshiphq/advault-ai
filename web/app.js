@@ -52,7 +52,7 @@ function toast(msg) {
 }
 
 
-async function api(path, { method = 'GET', body, auth: needAuth = true, cache } = {}) {
+async function api(path, { method = 'GET', body, auth: needAuth = true, cache, onVerified } = {}) {
   const headers = {};
   const credential = needAuth ? await auth.currentUser?.getIdTokenResult() : null;
   if (needAuth && !credential) throw new Error('Sign in required.');
@@ -64,6 +64,7 @@ async function api(path, { method = 'GET', body, auth: needAuth = true, cache } 
   if (!r.ok) {
     throw Object.assign(new Error(d.error || `Error ${r.status}`), { status: r.status });
   }
+  onVerified?.(credential);
   return d;
 }
 
@@ -133,6 +134,19 @@ window.addEventListener('popstate', () => {
 
 // ------------------------------------------------------------------ boot
 
+
+function clearLibrarySession() {
+  S.user = null;
+  S.reqId++;
+  S.treeRequest++;
+  S.treeCountsRequest++;
+  Object.assign(S, { nodes: [], items: [], total: 0, next: null, facets: {}, loading: false, pageFailed: false,
+    tab: 'team', q: '', treeQ: '', f: { brand: [], format: [], platform: [], status: '', savedBy: [], from: '', to: '' } });
+  closeModal(true);
+  closePops();
+  $('#app').replaceChildren();
+}
+
 async function boot() {
   const initial = route();
   if (initial.name === 'share') return renderShare(initial.token);
@@ -143,28 +157,33 @@ async function boot() {
     }
   }
   let authChange = 0;
+  let activeRefreshToken;
   onIdTokenChanged(auth, async (user) => {
     const change = ++authChange;
     if (!user) {
       let notifyExtension = true;
       if (notifyExtension) postToExtension({ type:'signout' });
-      S.user = null;
-      closeModal(true);
+      clearLibrarySession();
       if (route().ad) return renderSharedAd(route().ad);
       return renderSignIn();
     }
     const email = (user.email || '').toLowerCase();
     if (!DOMAIN || !user.emailVerified || !email.endsWith('@' + DOMAIN)) {
-      S.user = null;
+      clearLibrarySession();
       authRedirecting = true;
       await signOut(auth);
       authRedirecting = false;
       return renderSignIn(`Only verified @${DOMAIN} accounts can use AdVault.`);
     }
+    if (S.user && (S.user.uid !== user.uid || S.user.email !== email || activeRefreshToken !== user.refreshToken)) {
+      clearLibrarySession();
+    }
+    let initialPage;
     const first = !S.user;
     S.user = {uid:user.uid,email,name:user.displayName || email,photo:user.photoURL || ''};
+    activeRefreshToken = user.refreshToken;
     shareSessionWithExtension(user);
-    if (first) startApp();
+    if (first) startApp(initialPage);
   });
 }
 boot();
@@ -209,7 +228,7 @@ function workspaceRail() {
   return '';
 }
 
-async function startApp() {
+async function startApp(initialPage) {
   const r = route();
   S.view = r.name;
   S.board = r.board || null;
@@ -271,10 +290,14 @@ async function startApp() {
   $('#treeQ').oninput = (e) => { S.treeQ = e.target.value.trim().toLowerCase(); renderTree(); };
   $('#tabs').onclick = (e) => { const t = e.target.closest('button'); if (t) { S.tab = t.dataset.t; renderTabs(); reload(); } };
   $('#q').oninput = debounce((e) => { S.q = e.target.value; reload(); }, 300);
-  new IntersectionObserver((es) => { if (es[0].isIntersecting) loadMore(); }, { root: $('#scroller'), rootMargin: '600px' }).observe($('#sentinel'));
+  const sentinel = $('#sentinel');
+  new IntersectionObserver((es, observer) => {
+    if (sentinel !== $('#sentinel')) return observer.disconnect();
+    if (es[0].isIntersecting) loadMore();
+  }, { root: $('#scroller'), rootMargin: '600px' }).observe(sentinel);
   renderTabs();
   const initialDetailRequest = detailRequest;
-  const firstPageLoad = showView(r);
+  const firstPageLoad = showView(r, initialPage);
   await loadInitialTree(firstPageLoad, () => {
     if (r.ad && initialDetailRequest === detailRequest && route().ad === r.ad) openDetail(r.ad, true);
   });
@@ -307,7 +330,8 @@ async function loadTree({ deferCounts = false } = {}) {
     if (request !== S.treeRequest) return;
     S.nodes = result.nodes;
   } catch (e) {
-    if (request === S.treeRequest) toast(e.message);
+    if (request !== S.treeRequest) return;
+    toast(e.message);
   }
   renderTree();
   renderHeading();
@@ -328,14 +352,16 @@ async function loadFreshTreeCounts() {
     }
     S.nodes = tree.map((node) => node.type === 'board' ? { ...node, count: counts[node.id] || 0 } : node);
     renderTree();
-  } catch (e) { toast(e.message); }
+  } catch (e) { if (request === S.treeCountsRequest && tree === S.nodes) toast(e.message); }
 }
 
 async function loadInitialTree(firstPageLoad, onTreeReady = () => {}) {
+  const tree = $('#tree');
   await loadTree({ deferCounts: true });
+  if (tree !== $('#tree')) return;
   onTreeReady();
   await firstPageLoad;
-  loadFreshTreeCounts();
+  if (tree === $('#tree')) loadFreshTreeCounts();
 }
 
 function children(pid) { return S.nodes.filter((n) => (n.parentId || null) === pid).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)); }
@@ -395,7 +421,7 @@ function selectBoard(id) {
   if (focusHeading) $('#heading h1')?.focus();
 }
 
-function showView({ name, board }) {
+function showView({ name, board }, initialPage) {
   const discover = name === 'discover';
   S.view = name;
   S.board = board || null;
@@ -403,7 +429,7 @@ function showView({ name, board }) {
   $('#scroller').hidden = discover;
   renderTree();
   renderHeading();
-  return reload();
+  return reload(false, initialPage);
 }
 
 async function createNode(type, parentId) {
@@ -508,7 +534,7 @@ function renderHeading() {
   el.innerHTML = `<div class="heading-title">
     ${b ? `<p class="board-path">${esc(parent ? pathOf(parent) : 'Boards')}</p>` : ''}
     <h1 tabindex="-1">${b ? esc(b.name) : 'Creative library'}</h1>
-    <p class="result-count">${S.total.toLocaleString()} ${S.total === 1 ? 'ad' : 'ads'}</p>
+    <p class="result-count">${S.total == null ? '' : `${S.total.toLocaleString()} ${S.total === 1 ? 'ad' : 'ads'}`}</p>
   </div>${b ? `<button class="btn" id="shareBtn">${ICON.link} Share</button>` : ''}`;
   if (b) $('#shareBtn').onclick = () => shareDialog(b);
 }
@@ -596,32 +622,52 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ------------------------------------------------------------------ grid
-function params(offset) {
-  return { tab: S.tab, boards: S.board ? [S.board] : [], q: S.q, ...S.f, offset, limit: 36 };
+function params(offset, board = S.board) {
+  return { tab: S.tab, boards: board ? [board] : [], q: S.q, ...S.f, offset, limit: offset === 0 ? 18 : 36 };
 }
 
-async function reload(keepPop) {
+function currentLibraryRequest(id, user, refreshToken) {
+  if (id !== S.reqId || auth.currentUser !== user || user?.refreshToken !== refreshToken) return false;
+  return true;
+}
+
+async function reload(keepPop, initialPage) {
   const id = ++S.reqId;
-  S.pageFailed = false;
-  S.loading = true;
+  const user = auth.currentUser, refreshToken = user?.refreshToken;
+  const body = params(0);
+  const page = initialPage?.key === JSON.stringify(body) ? initialPage : null;
+  Object.assign(S, { items: [], total: null, next: null, facets: {}, pageFailed: false, loading: true });
+  $('#grid').replaceChildren();
   $('#loading').textContent = 'Loading…';
+  renderHeading();
   try {
-    const d = await api('/api/ads/search', { method: 'POST', body: params(0) });
-    if (id !== S.reqId) return;
+    if (page?.error) throw page.error;
+    const d = page ? page.data : await api('/api/ads/search', { method: 'POST', body, cache: 'no-store' });
+    if (!currentLibraryRequest(id, user, refreshToken)) return;
+    if (!Array.isArray(d.items) || typeof d.total !== 'number' || !d.facets) throw new Error('Invalid library response.');
     S.items = d.items; S.total = d.total; S.next = d.nextOffset; S.facets = d.facets;
     const grid = $('#grid');
-    grid.innerHTML = '';
     for (const ad of d.items) grid.appendChild(card(ad));
     if (!d.items.length) grid.appendChild(emptyState());
   } catch (e) {
-    if (id !== S.reqId) return;
-    S.next = null;
+    if (!currentLibraryRequest(id, user, refreshToken)) return;
+    Object.assign(S, { items: [], total: null, next: null, facets: {}, loading: false });
+    $('#grid').replaceChildren();
+    const retry = h('<button type="button" class="btn">Retry loading ads</button>');
+    retry.onclick = () => { if (currentLibraryRequest(id, user, refreshToken)) return reload(); };
+    $('#loading').replaceChildren(retry);
     toast(e.message);
+    closePops();
+    renderChips();
+    renderHeading();
+    return;
   }
   S.loading = false;
   $('#loading').textContent = '';
   if (!keepPop) renderChips(); else { const open = document.querySelector('.chip .pop'); renderChipsKeeping(open); }
   renderHeading();
+  if (!performance.getEntriesByName('advault:list-ready').length) performance.mark('advault:list-ready');
+  continueVisiblePage();
 }
 function renderChipsKeeping(openPop) {
   // Re-render chips but keep the open filter popover (multi-select) in place.
@@ -649,22 +695,23 @@ async function loadMore() {
   if (S.view === 'discover' || S.loading || S.pageFailed || S.next == null || !S.items.length) return;
   S.loading = true;
   const id = S.reqId;
+  const user = auth.currentUser, refreshToken = user?.refreshToken;
   $('#loading').textContent = 'Loading more…';
   try {
-    const d = await api('/api/ads/search', { method: 'POST', body: params(S.next) });
-    if (id !== S.reqId) return;
+    const d = await api('/api/ads/search', { method: 'POST', body: params(S.next), cache: 'no-store' });
+    if (!currentLibraryRequest(id, user, refreshToken)) return;
     // Offsets can shift when teammates save while you scroll; skip anything already shown.
     const have = new Set(S.items.map((x) => x.key));
     const fresh = d.items.filter((x) => !have.has(x.key));
     S.items.push(...fresh); S.next = d.nextOffset;
     for (const ad of fresh) $('#grid').appendChild(card(ad));
   } catch (e) {
-    if (id !== S.reqId) return;
+    if (!currentLibraryRequest(id, user, refreshToken)) return;
     S.loading = false;
     S.pageFailed = true;
     const retry = h('<button type="button" class="btn">Retry loading more ads</button>');
     retry.onclick = () => {
-      if (id !== S.reqId) return;
+      if (!currentLibraryRequest(id, user, refreshToken)) return;
       S.pageFailed = false;
       return loadMore();
     };
@@ -674,9 +721,16 @@ async function loadMore() {
   }
   S.loading = false;
   $('#loading').textContent = '';
-  // If the sentinel is still on screen (tall viewport), keep loading.
+  continueVisiblePage();
+}
+
+function continueVisiblePage() {
+  // An observer initially triggered while the first page was loading may stay visible.
   const sr = $('#sentinel') && $('#sentinel').getBoundingClientRect();
-  if (S.next != null && sr && sr.top < innerHeight + 600) setTimeout(loadMore, 0);
+  const id = S.reqId;
+  if (S.next != null && sr && sr.top < innerHeight + 600) setTimeout(() => {
+    if (id === S.reqId) return loadMore();
+  }, 0);
 }
 
 async function refreshItem(key) {
